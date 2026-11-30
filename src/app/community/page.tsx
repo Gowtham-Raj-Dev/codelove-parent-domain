@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import CommunityBoard from "@/components/CommunityBoard";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Community Messages — Feedback, Ideas & Suggestions",
+  description:
+    "Share feedback, tool suggestions, bug reports, and questions with the CodeLove community and get direct replies.",
+  path: "/community",
+});
+
+export default function CommunityPage() {
+  return (
+    <>
+      <Navbar />
+      <main className="container-px mx-auto max-w-6xl pt-28 pb-20 sm:pt-32">
+        <CommunityBoard
+          site="codelove.in"
+          siteName="CodeLove"
+          subtitle="Suggest new free tools, request engineering guides, report bugs, or leave feedback for CodeLove. Replies from Gowtham appear right here."
+          topics={["New Tool Idea", "Learning Guides", "Platform Feedback", "Bug Report", "Partnership"]}
+          placeholder="What tool or guide should CodeLove build next, or how can we improve?"
+          theme="auto"
+          accent="#6366f1"
+          accentInk="#ffffff"
+        />
+      </main>
+      <Footer />
+    </>
+  );
+}

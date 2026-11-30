@@ -15,6 +15,7 @@ export function GET() {
     "/tools",
     "/about",
     "/blog",
+    "/community",
     "/contact",
     "/learn",
     "/products",

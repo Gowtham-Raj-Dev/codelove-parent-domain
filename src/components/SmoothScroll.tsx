@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
@@ -9,7 +9,10 @@ export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Initialize Lenis
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
     const lenis = new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -20,7 +23,6 @@ export default function SmoothScroll() {
 
     lenisRef.current = lenis;
 
-    // Animation frame hook
     let animationFrameId: number;
     function raf(time: number) {
       lenis.raf(time);
@@ -28,30 +30,69 @@ export default function SmoothScroll() {
     }
     animationFrameId = requestAnimationFrame(raf);
 
-    // Sync window scroll with Lenis on resize
     const handleResize = () => {
       lenis.resize();
     };
+    const handleClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!anchor || anchor.target === "_blank") return;
+      const raw = anchor.getAttribute("href") || "";
+      if (!raw || raw.startsWith("#") || raw.startsWith("mailto:") || raw.startsWith("tel:")) return;
+      try {
+        const u = new URL(anchor.href, window.location.href);
+        if (u.origin === window.location.origin && !u.hash && u.pathname !== window.location.pathname) {
+          document.documentElement.style.scrollBehavior = "auto";
+          lenis.stop();
+          if (document.activeElement instanceof HTMLElement) {
+            document.activeElement.blur();
+          }
+        }
+      } catch { }
+    };
+
     window.addEventListener("resize", handleResize);
+    document.addEventListener("click", handleClick, true);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", handleResize);
+      document.removeEventListener("click", handleClick, true);
       lenis.destroy();
       lenisRef.current = null;
     };
   }, []);
 
-  // Reset scroll to top on page navigation
-  useEffect(() => {
-    if (lenisRef.current) {
-      // Small timeout to allow the DOM to render/update before scrolling/updating Lenis
-      const timer = setTimeout(() => {
-        lenisRef.current?.scrollTo(0, { immediate: true });
-        lenisRef.current?.resize();
-      }, 50);
-      return () => clearTimeout(timer);
+  useLayoutEffect(() => {
+    const snapTop = () => {
+      const html = document.documentElement;
+      const prev = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      lenisRef.current?.start();
+      lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      html.scrollTop = 0;
+      document.body.scrollTop = 0;
+      lenisRef.current?.resize();
+      requestAnimationFrame(() => {
+        lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+        html.style.scrollBehavior = prev;
+      });
+    };
+
+    if (window.location.hash) {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const raf = requestAnimationFrame(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      });
+      return () => cancelAnimationFrame(raf);
     }
+
+    snapTop();
+    const timer = window.setTimeout(snapTop, 50);
+    return () => window.clearTimeout(timer);
   }, [pathname]);
 
   return null;

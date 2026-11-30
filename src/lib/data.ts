@@ -1467,6 +1467,7 @@ export const navLinks = [
   { label: "Learning Center", href: "/learn" },
   { label: "Blog", href: "/blog" },
   { label: "Resources", href: "/resources" },
+  { label: "Community", href: "/community" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -1754,6 +1755,7 @@ export const footerColumns = [
     title: "Company",
     links: [
       { label: "About Gowtham", href: "/about" },
+      { label: "Community", href: "/community" },
       { label: "Contact", href: "/contact" },
       { label: "Editorial Policy", href: "/legal/editorial-policy" },
     ],
