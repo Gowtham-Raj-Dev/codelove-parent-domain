@@ -46,12 +46,38 @@ export interface CommunityMessage {
 export interface CommunityBoardProps {
   site: string;
   siteName: string;
+  includeSubdomains?: boolean;
   subtitle?: string;
   topics?: string[];
   placeholder?: string;
   theme?: "light" | "dark" | "auto";
   accent?: string;
   accentInk?: string;
+}
+
+const SITE_LABELS: Record<string, string> = {
+  "codelove.in": "CodeLove",
+  "linkinbio.codelove.in": "Link in Bio",
+  "models.codelove.in": "3D Models",
+  "games.codelove.in": "3D Games",
+  "downloader.codelove.in": "Insta Downloader",
+  "videotogif.codelove.in": "Video to GIF",
+  "videotoimages.codelove.in": "Video to Images",
+  "utubeflow.codelove.in": "UTubeFlow",
+  "javaplay.codelove.in": "JavaPlay",
+  "videocut.codelove.in": "Video Cut",
+  "videomaker.codelove.in": "Video Maker",
+  "apps.codelove.in": "Apps",
+  "gowtham.codelove.in": "Portfolio",
+  "webly.codelove.in": "Webly",
+  "satisfying-video-maker.codelove.in": "Satisfying Video Maker",
+  "voltarc.codelove.in": "VOLTARC",
+  "iloveconvert.codelove.in": "ILoveConvert",
+};
+
+function siteLabel(host: string): string {
+  if (!host) return "";
+  return SITE_LABELS[host] || host.replace(/\.codelove\.in$/i, "");
 }
 
 const CAT_META: Record<Category, { label: string; color: string; bg: string }> = {
@@ -290,6 +316,7 @@ function fsImagesField(imgs: string[]) {
 export function CommunityBoard({
   site,
   siteName,
+  includeSubdomains = false,
   subtitle,
   topics = [],
   placeholder,
@@ -302,6 +329,7 @@ export function CommunityBoard({
   const [error, setError] = useState("");
   const [tab, setTab] = useState<"all" | "replied" | "open" | "mine">("all");
   const [catFilter, setCatFilter] = useState<"all" | Category>("all");
+  const [siteFilter, setSiteFilter] = useState<string>("all");
   const [sortBy, setSortBy] = useState<"newest" | "top" | "discussed">("newest");
   const [sortOpen, setSortOpen] = useState(false);
   const sortRef = useRef<HTMLDivElement>(null);
@@ -427,11 +455,19 @@ export function CommunityBoard({
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${BASE_URL}:runQuery?key=${API_KEY}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          structuredQuery: {
+      const structuredQuery = includeSubdomains
+        ? {
+            from: [{ collectionId: "community" }],
+            where: {
+              fieldFilter: {
+                field: { fieldPath: "hidden" },
+                op: "EQUAL",
+                value: { booleanValue: false },
+              },
+            },
+            limit: 300,
+          }
+        : {
             from: [{ collectionId: "community" }],
             where: {
               compositeFilter: {
@@ -444,8 +480,12 @@ export function CommunityBoard({
             },
             orderBy: [{ field: { fieldPath: "createdAt" }, direction: "DESCENDING" }],
             limit: 100,
-          },
-        }),
+          };
+
+      const res = await fetch(`${BASE_URL}:runQuery?key=${API_KEY}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ structuredQuery }),
       });
       if (!res.ok) {
         const body = await res.text();
@@ -455,9 +495,14 @@ export function CommunityBoard({
         throw new Error(`Could not load messages (${res.status}).`);
       }
       const rows = (await res.json()) as Array<{ document?: { name?: string; fields?: Record<string, Record<string, unknown>> } }>;
-      const list = Array.isArray(rows)
-        ? rows.map((r) => (r.document ? parseDoc(r.document) : null)).filter((x): x is CommunityMessage => !!x)
-        : [];
+      const isLocal = typeof window !== "undefined" && window.location.hostname === "localhost";
+      const list = (
+        Array.isArray(rows)
+          ? rows.map((r) => (r.document ? parseDoc(r.document) : null)).filter((x): x is CommunityMessage => !!x)
+          : []
+      )
+        .filter((m) => !includeSubdomains || m.site === site || m.site.endsWith(".codelove.in") || (isLocal && m.site === "localhost"))
+        .sort((a, b) => b.createdMs - a.createdMs);
       setMessages(list);
       // Auto-load reply threads for messages that have replies so users see Author + community replies immediately
       list.filter((m) => m.replyCount > 0 || Boolean(m.reply)).slice(0, 30).forEach((m) => {
@@ -468,7 +513,7 @@ export function CommunityBoard({
     } finally {
       setLoading(false);
     }
-  }, [site, fetchReplies]);
+  }, [site, includeSubdomains, fetchReplies]);
 
   useEffect(() => {
     loadMessages();
@@ -690,6 +735,7 @@ export function CommunityBoard({
     setReplySending((p) => ({ ...p, [msgId]: true }));
     const rid = genId("r");
     const vid = getVid();
+    const replySite = messages.find((m) => m.id === msgId)?.site || site;
     try {
       const ownerHash = await makeOwnerHash(rid, 0);
       if (!ownerHash) throw new Error("Browser encryption unavailable.");
@@ -702,7 +748,7 @@ export function CommunityBoard({
               update: {
                 name: `projects/${PROJECT}/databases/(default)/documents/community/${msgId}/replies/${rid}`,
                 fields: {
-                  site: { stringValue: site },
+                  site: { stringValue: replySite },
                   name: { stringValue: cleanName.slice(0, 50) },
                   isAuthor: { booleanValue: false },
                   message: { stringValue: finalMsg.slice(0, 1500) },
@@ -948,6 +994,21 @@ export function CommunityBoard({
     };
   }, [messages, mineIds]);
 
+  const availableSites = useMemo(() => {
+    if (!includeSubdomains) return [];
+    const counts = new Map<string, number>();
+    for (const m of messages) {
+      if (m.site) counts.set(m.site, (counts.get(m.site) || 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => {
+        if (a[0] === site) return -1;
+        if (b[0] === site) return 1;
+        return b[1] - a[1];
+      })
+      .map(([host, count]) => ({ host, count }));
+  }, [messages, includeSubdomains, site]);
+
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();
     return messages
@@ -957,9 +1018,10 @@ export function CommunityBoard({
         if (tab === "open" && hasRep) return false;
         if (tab === "mine" && !mineIds.includes(m.id)) return false;
         if (catFilter !== "all" && m.category !== catFilter) return false;
+        if (includeSubdomains && siteFilter !== "all" && m.site !== siteFilter) return false;
         if (q) {
           const thread = (repliesByMsg[m.id] || []).map((r) => `${r.name} ${r.message}`).join(" ");
-          const hay = `${m.name} ${m.topic} ${m.message} ${m.reply} ${thread}`.toLowerCase();
+          const hay = `${m.name} ${m.site} ${siteLabel(m.site)} ${m.topic} ${m.message} ${m.reply} ${thread}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -974,7 +1036,7 @@ export function CommunityBoard({
         }
         return b.createdMs - a.createdMs;
       });
-  }, [messages, repliesByMsg, tab, catFilter, sortBy, search, mineIds]);
+  }, [messages, repliesByMsg, tab, catFilter, siteFilter, includeSubdomains, sortBy, search, mineIds]);
 
   const currentSortLabel = SORT_OPTIONS.find((o) => o.value === sortBy)?.label || "Newest first";
 
@@ -1227,6 +1289,29 @@ export function CommunityBoard({
                 />
               </div>
             </div>
+
+            {includeSubdomains && availableSites.length > 1 && (
+              <div className="cl-comm-chips" aria-label="Filter by site">
+                <button
+                  type="button"
+                  className={`cl-comm-chip sm${siteFilter === "all" ? " active" : ""}`}
+                  onClick={() => setSiteFilter("all")}
+                >
+                  All Sites ({messages.length})
+                </button>
+                {availableSites.map(({ host, count }) => (
+                  <button
+                    key={host}
+                    type="button"
+                    className={`cl-comm-chip sm${siteFilter === host ? " active" : ""}`}
+                    onClick={() => setSiteFilter(host)}
+                    title={host}
+                  >
+                    {siteLabel(host)} ({count})
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {error ? (
@@ -1263,6 +1348,17 @@ export function CommunityBoard({
                   <article key={m.id} className={`cl-comm-card cl-comm-item${m.pinned ? " pinned" : ""}`}>
                     <div className="cl-comm-item-top">
                       <div className="cl-comm-badges">
+                        {includeSubdomains && m.site && (
+                          <a
+                            href={`https://${m.site}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="cl-comm-badge site"
+                            title={`Posted on ${m.site}`}
+                          >
+                            {siteLabel(m.site)} · {m.site}
+                          </a>
+                        )}
                         <span className="cl-comm-badge" style={{ color: cat.color, background: cat.bg }}>
                           {cat.label}
                         </span>
@@ -1775,6 +1871,8 @@ const BOARD_CSS = `
 .cl-comm-badge.neutral { background: var(--cb-surface-2); color: var(--cb-muted); }
 .cl-comm-badge.pin { background: color-mix(in srgb, var(--cb-accent) 16%, transparent); color: var(--cb-accent); }
 .cl-comm-badge.mine { background: rgba(59, 130, 246, 0.14); color: #3b82f6; }
+.cl-comm-badge.site { background: rgba(14, 165, 233, 0.14); color: #0ea5e9; text-decoration: none; border: 1px solid rgba(14, 165, 233, 0.28); }
+.cl-comm-badge.site:hover { background: rgba(14, 165, 233, 0.22); }
 .cl-comm-vote { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--cb-border); background: var(--cb-surface-2); color: var(--cb-ink); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; font-variant-numeric: tabular-nums; }
 .cl-comm-vote:hover:not(:disabled) { border-color: var(--cb-accent); color: var(--cb-accent); }
 .cl-comm-vote.voted { background: color-mix(in srgb, var(--cb-accent) 16%, transparent); border-color: var(--cb-accent); color: var(--cb-accent); cursor: default; }

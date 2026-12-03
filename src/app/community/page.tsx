@@ -19,7 +19,8 @@ export default function CommunityPage() {
         <CommunityBoard
           site="codelove.in"
           siteName="CodeLove"
-          subtitle="Suggest new free tools, request engineering guides, report bugs, or leave feedback for CodeLove. Replies from Gowtham appear right here."
+          includeSubdomains
+          subtitle="Messages from CodeLove and all CodeLove tools (*.codelove.in) appear here. Suggest new tools, request features, or report bugs."
           topics={["New Tool Idea", "Learning Guides", "Platform Feedback", "Bug Report", "Partnership"]}
           placeholder="What tool or guide should CodeLove build next, or how can we improve?"
           theme="auto"
