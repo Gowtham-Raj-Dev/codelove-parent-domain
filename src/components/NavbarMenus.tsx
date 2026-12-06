@@ -12,6 +12,7 @@ type MenuKey = "tools" | "apps" | null;
 
 type AppGroup = {
   title: string;
+  hint: string;
   icon: IconName;
   slugs: string[];
 };
@@ -19,26 +20,32 @@ type AppGroup = {
 const APP_GROUPS: AppGroup[] = [
   {
     title: "Video & Audio",
+    hint: "Edit, make, convert",
     icon: "film",
     slugs: ["videocut", "videomaker", "noiseremover", "videotogif", "videotoimages", "satisfying-video-maker"],
   },
   {
     title: "Creator & Web",
+    hint: "Sites & YouTube",
     icon: "layout",
     slugs: ["linkinbio", "minisites", "utubeflow", "webly", "iloveconvert"],
   },
   {
     title: "3D & Games",
+    hint: "Models & games",
     icon: "box",
     slugs: ["models", "games", "voltarc", "javaplay", "apps"],
   },
 ];
 
-/** The newest product, shown as the featured card in the Studio Apps menu. */
+/** The newest product, shown in the strip at the bottom of the Studio Apps menu. */
 const FEATURED_SLUG = "noiseremover";
 
 /** Only the latest launches get a "New" badge in the menu, so the badge still means something. */
 const RECENT_SLUGS = new Set(["noiseremover", "minisites"]);
+
+const PANEL =
+  "absolute top-full z-50 mt-3 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_30px_80px_-24px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-[#0b0f17] dark:shadow-[0_30px_80px_-24px_rgba(0,0,0,0.85)]";
 
 function getHost(url: string): string {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -48,46 +55,77 @@ function getHost(url: string): string {
 function appGroups(bySlug: Map<string, Product>) {
   const listed = new Set(APP_GROUPS.flatMap((g) => g.slugs));
   const rest = products.filter((p) => !listed.has(p.slug)).map((p) => p.slug);
-  const groups = rest.length ? [...APP_GROUPS, { title: "More", icon: "sparkles" as IconName, slugs: rest }] : APP_GROUPS;
+  const groups = rest.length
+    ? [...APP_GROUPS, { title: "More", hint: "Other apps", icon: "sparkles" as IconName, slugs: rest }]
+    : APP_GROUPS;
   return groups.map((g) => ({
     ...g,
     list: g.slugs.map((s) => bySlug.get(s)).filter((p): p is Product => Boolean(p)),
   }));
 }
 
-function AppRow({ app, onPick }: { app: Product; onPick: () => void }) {
-  const isNew = RECENT_SLUGS.has(app.slug);
+function AppCard({ app, onPick }: { app: Product; onPick: () => void }) {
   return (
     <a
       href={app.url}
       target="_blank"
       rel="noopener noreferrer"
       onClick={onPick}
-      className="group flex items-center gap-3 rounded-xl px-2.5 py-2 transition hover:bg-slate-100 dark:hover:bg-white/[0.05]"
+      className="group flex items-start gap-3 rounded-xl p-3 transition hover:bg-slate-50 dark:hover:bg-white/[0.04]"
     >
-      <ProductLogo product={app} size={34} className="shrink-0 transition-transform duration-200 group-hover:scale-105" />
+      <ProductLogo product={app} size={40} className="shrink-0" />
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5 text-[13px] font-semibold text-slate-900 dark:text-white">
-          <span className="truncate">{app.name}</span>
-          {isNew && (
-            <span className="shrink-0 rounded-full bg-primary/12 px-1.5 py-px text-[9px] font-bold uppercase tracking-wide text-primary">
-              New
-            </span>
+        <span className="flex items-center gap-2">
+          <span className="text-sm font-semibold text-slate-900 transition group-hover:text-primary dark:text-white">
+            {app.name}
+          </span>
+          {RECENT_SLUGS.has(app.slug) && (
+            <span className="rounded-md bg-primary/10 px-1.5 py-px text-[10px] font-semibold text-primary">New</span>
           )}
         </span>
-        <span className="block truncate text-[11.5px] text-slate-500 dark:text-slate-400">{app.tagline}</span>
+        <span className="mt-0.5 line-clamp-2 block text-[12.5px] leading-snug text-slate-500 dark:text-slate-400">
+          {app.tagline}
+        </span>
       </span>
-      <Icon
-        name="arrowUpRight"
-        size={13}
-        className="shrink-0 -translate-x-1 text-slate-400 opacity-0 transition group-hover:translate-x-0 group-hover:text-primary group-hover:opacity-100"
-      />
     </a>
+  );
+}
+
+function MenuButton({
+  label,
+  open,
+  active,
+  onClick,
+}: {
+  label: string;
+  open: boolean;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-expanded={open}
+      onClick={onClick}
+      className={`cursor-pointer inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition ${
+        open || active
+          ? "bg-[var(--surface)] text-[var(--text)]"
+          : "text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+      }`}
+    >
+      <span>{label}</span>
+      <Icon
+        name="chevronDown"
+        size={14}
+        className={`transition-transform duration-150 ${open ? "rotate-180 text-primary" : "opacity-70"}`}
+      />
+    </button>
   );
 }
 
 export function DesktopNavMenus() {
   const [openMenu, setOpenMenu] = useState<MenuKey>(null);
+  const [tab, setTab] = useState(0);
   const wrapRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const bySlug = new Map(products.map((p) => [p.slug, p]));
@@ -110,202 +148,169 @@ export function DesktopNavMenus() {
     };
   }, [openMenu]);
 
-  const secondaryLinks = navLinks.filter(
-    (l) => l.href !== "/tools" && l.href !== "/products"
-  );
+  const secondaryLinks = navLinks.filter((l) => l.href !== "/tools" && l.href !== "/products");
+  const close = () => setOpenMenu(null);
 
   return (
     <div ref={wrapRef} className="relative flex items-center gap-1">
-      {/* Tools Dropdown */}
+      {/* Tools menu */}
       <div className="relative">
-        <button
-          type="button"
-          aria-expanded={openMenu === "tools"}
+        <MenuButton
+          label="Tools"
+          open={openMenu === "tools"}
+          active={Boolean(pathname?.startsWith("/tools"))}
           onClick={() => setOpenMenu((m) => (m === "tools" ? null : "tools"))}
-          className={`cursor-pointer inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition ${
-            openMenu === "tools" || pathname?.startsWith("/tools")
-              ? "bg-[var(--surface)] text-[var(--text)]"
-              : "text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
-          }`}
-        >
-          <span>Tools</span>
-          <Icon
-            name="chevronDown"
-            size={14}
-            className={`transition-transform duration-150 ${
-              openMenu === "tools" ? "rotate-180 text-primary" : "opacity-70"
-            }`}
-          />
-        </button>
+        />
 
         {openMenu === "tools" && (
-          <div className="absolute left-0 top-full z-50 mt-3 w-[540px] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl dark:border-white/15 dark:bg-[#0d121d]">
-            <div className="mb-3 flex items-center justify-between border-b border-slate-200/80 pb-2.5 dark:border-white/10">
+          <div className={`${PANEL} left-0 w-[620px]`}>
+            <div className="flex items-center justify-between px-6 pb-3 pt-5">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-primary">
-                  Browser-Local Utilities (8)
-                </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Zero file uploads — everything runs in your browser
+                <p className="text-[15px] font-semibold tracking-tight text-slate-900 dark:text-white">Built-in tools</p>
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  {TOOLS_META.length} quick tools that work right here on codelove.in
                 </p>
               </div>
-              <Link
-                href="/tools"
-                onClick={() => setOpenMenu(null)}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
-              >
-                Open Workbench <Icon name="arrowRight" size={13} />
-              </Link>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-1 px-3 pb-3">
               {TOOLS_META.map((tool) => (
                 <Link
                   key={tool.id}
                   href={tool.id === "image" ? "/tools" : `/tools?tab=${tool.id}`}
-                  onClick={() => setOpenMenu(null)}
-                  className="flex items-start gap-2.5 rounded-xl p-2.5 transition hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+                  onClick={close}
+                  className="group flex items-center gap-3 rounded-xl p-3 transition hover:bg-slate-50 dark:hover:bg-white/[0.04]"
                 >
-                  <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-                    <Icon name={tool.icon} size={15} />
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600 transition group-hover:bg-primary group-hover:text-white dark:bg-white/[0.06] dark:text-slate-300">
+                    <Icon name={tool.icon} size={18} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-xs font-semibold text-slate-900 dark:text-white">
-                      {tool.label}
+                    <span className="block truncate text-sm font-semibold text-slate-900 dark:text-white">
+                      {tool.shortLabel}
                     </span>
-                    <span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">
-                      {tool.badge}
-                    </span>
+                    <span className="block truncate text-[12.5px] text-slate-500 dark:text-slate-400">{tool.badge}</span>
                   </span>
                 </Link>
               ))}
             </div>
+
+            <Link
+              href="/tools"
+              onClick={close}
+              className="group flex items-center justify-between border-t border-slate-100 bg-slate-50/70 px-6 py-3.5 text-sm transition hover:bg-slate-100 dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:bg-white/[0.04]"
+            >
+              <span className="text-slate-600 dark:text-slate-400">Use them all side by side in one workbench</span>
+              <span className="inline-flex items-center gap-1 font-semibold text-primary">
+                Open workbench
+                <Icon name="arrowRight" size={14} className="transition group-hover:translate-x-0.5" />
+              </span>
+            </Link>
           </div>
         )}
       </div>
 
-      {/* Studio Apps mega menu (positioned against the whole nav row, so it can sit centred under it) */}
+      {/* Studio Apps menu (positioned against the whole nav row, so it sits centred under it) */}
       <div>
-        <button
-          type="button"
-          aria-expanded={openMenu === "apps"}
+        <MenuButton
+          label="Studio Apps"
+          open={openMenu === "apps"}
+          active={Boolean(pathname?.startsWith("/products"))}
           onClick={() => setOpenMenu((m) => (m === "apps" ? null : "apps"))}
-          className={`cursor-pointer inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-medium transition ${
-            openMenu === "apps" || pathname?.startsWith("/products")
-              ? "bg-[var(--surface)] text-[var(--text)]"
-              : "text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
-          }`}
-        >
-          <span>Studio Apps</span>
-          <Icon
-            name="chevronDown"
-            size={14}
-            className={`transition-transform duration-150 ${
-              openMenu === "apps" ? "rotate-180 text-primary" : "opacity-70"
-            }`}
-          />
-        </button>
+        />
 
-        {openMenu === "apps" && (() => {
-          const groups = appGroups(bySlug);
-          const featured = bySlug.get(FEATURED_SLUG) ?? products[products.length - 1];
-          const close = () => setOpenMenu(null);
-          return (
-            <div className="absolute left-1/2 top-full z-50 mt-3 w-[1000px] max-w-[calc(100vw-2rem)] -translate-x-1/2 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_24px_80px_-20px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-[#0b1019] dark:shadow-[0_24px_80px_-20px_rgba(0,0,0,0.8)]">
-              <div className="flex">
-                {/* App groups */}
-                <div className="min-w-0 flex-1 p-5">
-                  <div className="mb-4 flex items-end justify-between gap-4 px-2.5">
-                    <div>
-                      <p className="text-base font-semibold tracking-tight text-slate-900 dark:text-white">
-                        CodeLove Studio Apps
-                        <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 align-middle text-[11px] font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300">
-                          {products.length}
-                        </span>
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        Free tools, each on its own subdomain. Pick one to open it.
-                      </p>
-                    </div>
-                    <Link
-                      href="/products"
-                      onClick={close}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-primary hover:text-primary dark:border-white/10 dark:text-slate-200"
-                    >
-                      All apps <Icon name="arrowRight" size={12} />
-                    </Link>
+        {openMenu === "apps" &&
+          (() => {
+            const groups = appGroups(bySlug);
+            const current = groups[Math.min(tab, groups.length - 1)];
+            const featured = bySlug.get(FEATURED_SLUG);
+            return (
+              <div className={`${PANEL} left-1/2 flex w-[880px] max-w-[calc(100vw-2rem)] -translate-x-1/2`}>
+                {/* Category rail */}
+                <div className="flex w-[240px] shrink-0 flex-col border-r border-slate-100 bg-slate-50/70 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
+                  <div className="px-3 pb-3 pt-2">
+                    <p className="text-[15px] font-semibold tracking-tight text-slate-900 dark:text-white">Studio Apps</p>
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{products.length} free apps by CodeLove</p>
                   </div>
-
-                  <div className={`grid gap-x-3 gap-y-4 ${groups.length > 3 ? "grid-cols-4" : "grid-cols-3"}`}>
-                    {groups.map((group) => (
-                      <div key={group.title} className="min-w-0">
-                        <p className="mb-1 flex items-center gap-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400 dark:text-slate-500">
-                          <Icon name={group.icon} size={12} />
-                          {group.title}
-                        </p>
-                        <div className="space-y-0.5">
-                          {group.list.map((app) => (
-                            <AppRow key={app.slug} app={app} onPick={close} />
-                          ))}
-                        </div>
-                      </div>
-                    ))}
+                  <div className="space-y-1">
+                    {groups.map((g, i) => {
+                      const on = g.title === current.title;
+                      return (
+                        <button
+                          key={g.title}
+                          type="button"
+                          onMouseEnter={() => setTab(i)}
+                          onFocus={() => setTab(i)}
+                          onClick={() => setTab(i)}
+                          className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
+                            on
+                              ? "bg-white shadow-sm ring-1 ring-slate-200/80 dark:bg-white/[0.07] dark:ring-white/10"
+                              : "hover:bg-white/60 dark:hover:bg-white/[0.03]"
+                          }`}
+                        >
+                          <span
+                            className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg transition ${
+                              on ? "bg-primary text-white" : "bg-slate-200/70 text-slate-500 dark:bg-white/[0.06] dark:text-slate-400"
+                            }`}
+                          >
+                            <Icon name={g.icon} size={16} />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span
+                              className={`block text-sm font-semibold ${on ? "text-slate-900 dark:text-white" : "text-slate-700 dark:text-slate-300"}`}
+                            >
+                              {g.title}
+                            </span>
+                            <span className="block truncate text-xs text-slate-500 dark:text-slate-500">{g.hint}</span>
+                          </span>
+                          <span className="text-xs font-medium tabular-nums text-slate-400">{g.list.length}</span>
+                        </button>
+                      );
+                    })}
                   </div>
+                  <Link
+                    href="/products"
+                    onClick={close}
+                    className="group mt-auto flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:text-primary dark:text-slate-300"
+                  >
+                    See all {products.length} apps
+                    <Icon name="arrowRight" size={14} className="transition group-hover:translate-x-0.5" />
+                  </Link>
                 </div>
 
-                {/* Featured: the newest app */}
-                {featured && (
-                  <div className="hidden w-[250px] shrink-0 flex-col border-l border-slate-200 bg-slate-50 p-5 xl:flex dark:border-white/10 dark:bg-white/[0.025]">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-primary">Newest</p>
-                    <Link
-                      href={`/products/${featured.slug}`}
-                      onClick={close}
-                      className="group mt-3 block overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-white/5"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={featured.cardImage ?? featured.image}
-                        alt={`${featured.name} screenshot`}
-                        width={1280}
-                        height={800}
-                        loading="lazy"
-                        className="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
-                    </Link>
-                    <div className="mt-3 flex items-center gap-2.5">
-                      <ProductLogo product={featured} size={30} className="shrink-0" />
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">{featured.name}</p>
-                        <p className="truncate text-[11.5px] text-slate-500 dark:text-slate-400">{featured.tagline}</p>
-                      </div>
-                    </div>
-                    <p className="mt-2.5 line-clamp-5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      {featured.description}
-                    </p>
-                    <div className="mt-auto flex gap-2 pt-4">
-                      <a
-                        href={featured.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={close}
-                        className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-primary px-3 py-2 text-xs font-semibold text-white transition hover:brightness-110"
-                      >
-                        {featured.cta ?? "Open tool"} <Icon name="arrowUpRight" size={12} />
-                      </a>
-                      <Link
-                        href={`/products/${featured.slug}`}
-                        onClick={close}
-                        className="inline-flex items-center justify-center rounded-full border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-primary hover:text-primary dark:border-white/10 dark:text-slate-200"
-                      >
-                        Details
-                      </Link>
-                    </div>
+                {/* Apps in the chosen category */}
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <div className="grid grid-cols-2 gap-1 p-3">
+                    {current.list.map((app) => (
+                      <AppCard key={app.slug} app={app} onPick={close} />
+                    ))}
                   </div>
-                )}
+
+                  {featured && (
+                    <a
+                      href={featured.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={close}
+                      className="group mt-auto flex items-center gap-3 border-t border-slate-100 px-6 py-3.5 transition hover:bg-slate-50 dark:border-white/[0.06] dark:hover:bg-white/[0.03]"
+                    >
+                      <span className="rounded-md bg-gradient-to-r from-primary to-secondary px-2 py-0.5 text-[11px] font-semibold text-white">
+                        New
+                      </span>
+                      <span className="min-w-0 flex-1 truncate text-sm text-slate-600 dark:text-slate-400">
+                        <span className="font-semibold text-slate-900 dark:text-white">{featured.name}</span>
+                        {" · "}
+                        {featured.tagline}
+                      </span>
+                      <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary">
+                        Try it free
+                        <Icon name="arrowUpRight" size={14} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
-          );
-        })()}
+            );
+          })()}
       </div>
 
       {/* Remaining standard navigation links */}
@@ -313,7 +318,7 @@ export function DesktopNavMenus() {
         <Link
           key={l.href}
           href={l.href}
-          onClick={() => setOpenMenu(null)}
+          onClick={close}
           className={`rounded-lg px-3.5 py-2 text-sm font-medium transition ${
             pathname?.startsWith(l.href)
               ? "bg-[var(--surface)] text-[var(--text)]"
