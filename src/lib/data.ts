@@ -138,7 +138,7 @@ export const products: Product[] = [
     accent: "#a855f7",
     status: "Live",
     category: "Creator",
-    logo: "/logos/linkinbio.png",
+    logo: "/logos/linkinbio.svg",
     ...shots("linkinbio", ["Build one free page for every link you share", "Icons for every network, ready for any kind of creator", "Pages for creators, freelancers, musicians and small shops"]),
     cardImage: "/images/screens/linkinbio-1.jpg",
   },
@@ -394,6 +394,62 @@ export const products: Product[] = [
     cardImage: "/images/screens/webly-1.jpg",
     cta: "Open Webly",
   },
+  {
+    slug: "noiseremover",
+    name: "Noise Remover",
+    icon: "sliders",
+    domain: "noiseremover.codelove.in",
+    url: "https://noiseremover.codelove.in",
+    tagline: "Free AI noise remover & audio tools",
+    description:
+      "Remove fan, AC, traffic, hiss and hum from voice recordings and videos with AI, right in your browser. Hear the before and after, then download clean sound — no upload, no sign-up, no watermark.",
+    features: [
+      "AI noise removal (DeepFilterNet3) for voice & video",
+      "Voice enhancer: clarity, leveling & loudness in one pass",
+      "Video noise remover keeps the picture untouched",
+      "Audio cutter, splitter, joiner & converter",
+    ],
+    gradient: "from-zinc-700 to-neutral-900",
+    accent: "#52525b",
+    status: "New",
+    category: "Audio",
+    logo: "/logos/noiseremover.svg",
+    ...shots("noiseremover", [
+      "Drop a voice recording or video and remove the background noise",
+      "Voice Enhancer: noise removal, clarity, leveling and loudness in one pass",
+      "Cut, split and join audio in one editor, with nothing uploaded",
+    ]),
+    cardImage: "/images/screens/noiseremover-1.jpg",
+    cta: "Remove Noise",
+  },
+  {
+    slug: "minisites",
+    name: "Minisites",
+    icon: "layout",
+    domain: "minisites.codelove.in",
+    url: "https://minisites.codelove.in",
+    tagline: "Free small website builder",
+    description:
+      "Publish a real multi-section mini website at minisites.codelove.in/yourname — products with prices, story, photo gallery, reviews, FAQs and WhatsApp order buttons, designed separately for phones and desktops.",
+    features: [
+      "Your own page at minisites.codelove.in/yourname",
+      "Products, gallery, story, reviews & FAQ sections",
+      "Separate mobile and desktop layouts",
+      "WhatsApp order buttons, QR code & view stats",
+    ],
+    gradient: "from-indigo-500 to-violet-600",
+    accent: "#4f46e5",
+    status: "New",
+    category: "Creator",
+    logo: "/logos/minisites.png",
+    ...shots("minisites", [
+      "Create a real small website that stands on its own",
+      "A WhatsApp store page: buyers check prices, photos and reviews before they message",
+      "Guides for launching and running a small website",
+    ]),
+    cardImage: "/images/screens/minisites-1.jpg",
+    cta: "Make Your Site",
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -641,6 +697,38 @@ export const productDetails: Record<string, ProductDetail> = {
       { q: "What does Webly audit automatically?", a: "Webly checks robots.txt, sitemap coverage, canonical tags, title and description length, Open Graph cards, broken assets, and analytics/AdSense script placement." },
       { q: "Does Webly modify my live website automatically?", a: "No. Webly reads public pages and connected read-only Google metrics, then provides clear diagnostic fixes for you to apply." },
       { q: "Can Webly help prepare sites for AdSense review?", a: "Yes. Its site health scanner checks required policy links (About, Contact, Privacy, Terms), thin HTML text counts, ads.txt presence, and script installation." },
+    ],
+  },
+  noiseremover: {
+    overview:
+      "Noise Remover cleans up voice recordings and videos in your browser. An AI model (DeepFilterNet3, or the lighter RNNoise in Fast mode) removes steady background noise like fans, AC, traffic and hiss, and a 50/60 Hz hum filter finds electrical buzz automatically. The Voice Enhancer adds clarity, levels the volume and sets a standard loudness for YouTube or podcasts. The Video Noise Remover cleans only the sound and puts it back without re-encoding the picture. Cutter, splitter, joiner and converter tools are included too. Files up to 2 GB are processed on your own device, so nothing is uploaded.",
+    highlights: ["AI noise removal", "Voice enhancer", "Video sound cleanup", "Nothing uploaded"],
+    steps: [
+      { icon: "cloud", title: "Drop a file", text: "Add a voice recording or a video: MP3, WAV, M4A, AAC, OGG, OPUS, FLAC, MP4, MOV, MKV or WebM, up to 2 GB." },
+      { icon: "sliders", title: "Clean it", text: "The AI removes background noise and the hum filter takes out 50/60 Hz buzz. The Voice Enhancer also adds clarity and loudness levelling." },
+      { icon: "play", title: "Compare", text: "Switch between Original and Cleaned to hear exactly what changed before you save." },
+      { icon: "download", title: "Download", text: "Save clean audio, or the same video with clean sound. No watermark, no sign-up." },
+    ],
+    faqs: [
+      { q: "Is my recording uploaded anywhere?", a: "No. The AI model and FFmpeg run inside your browser tab, so your audio and video never leave your device." },
+      { q: "What noise can it remove?", a: "Steady noise like fans, AC, traffic, hiss and electrical hum is removed well. Room echo, keyboard clicks, wind and distant voices are reduced." },
+      { q: "Does the video noise remover lower my video quality?", a: "No. Only the sound is cleaned; the video stream is copied back unchanged, without re-encoding." },
+    ],
+  },
+  minisites: {
+    overview:
+      "Minisites lets anyone publish a small but complete website at minisites.codelove.in/yourname. Build it from ready sections: your story, products with photos and prices, a photo gallery, promo banners, stats, customer reviews, FAQs and WhatsApp contact or order buttons. Phones and desktops get their own layouts, a theme studio sets colours, backgrounds and buttons, and every page comes with a QR code and simple view and click stats. It is built for small shops, home businesses, freelancers, creators and portfolios that need more than a link-in-bio page.",
+    highlights: ["Your own /yourname page", "Products & WhatsApp orders", "Mobile + desktop layouts", "Free to publish"],
+    steps: [
+      { icon: "user", title: "Claim your name", text: "Sign in and pick your address: minisites.codelove.in/yourname." },
+      { icon: "layout", title: "Add sections", text: "Story, products, gallery, banners, stats, reviews, FAQs and contact — add only what you need." },
+      { icon: "palette", title: "Pick a look", text: "Choose the phone and desktop layouts and set colours, backgrounds and buttons in the theme studio." },
+      { icon: "rocket", title: "Publish & share", text: "Share the link or its QR code, and see how many people view the page and tap each button." },
+    ],
+    faqs: [
+      { q: "How is Minisites different from Link in Bio?", a: "Link in Bio is a single page of links. Minisites is a small website with sections for products, gallery, story, reviews and FAQs, and separate layouts for phone and desktop." },
+      { q: "Can customers order on WhatsApp?", a: "Yes. Product and contact sections can carry WhatsApp buttons, so buyers check prices and photos first and then message you directly." },
+      { q: "Is it free?", a: "Yes. Creating and publishing a mini website is free." },
     ],
   },
 };
@@ -1239,8 +1327,8 @@ export const footerColumns = [
       { label: "UTubeFlow", href: "/products/utubeflow" },
       { label: "JavaPlay", href: "/products/javaplay" },
       { label: "Webly – Website Tools", href: "https://webly.codelove.in" },
-      { label: "Minisites – Small Website", href: "https://minisites.codelove.in" },
-      { label: "Noise Remover", href: "https://noiseremover.codelove.in" },
+      { label: "Minisites – Small Website", href: "/products/minisites" },
+      { label: "Noise Remover", href: "/products/noiseremover" },
       { label: "All Products", href: "/products" },
     ],
   },

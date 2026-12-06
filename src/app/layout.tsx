@@ -27,7 +27,7 @@ const geistMono = Geist_Mono({
 
 const SITE = "https://codelove.in";
 const DESCRIPTION =
-  "CodeLove: built-in browser developer utilities, free video & image tools, AI video maker, 3D GLB models, and in-depth technical guides. Zero sign-ups.";
+  "Free online tools for video, audio and images: cut Shorts, remove background noise, convert video to GIF, AI video maker, small website builder, free 3D models and games. No upload, no sign-up.";
 
 const NETWORK_URLS = [
   "https://gowtham.codelove.in",
@@ -54,7 +54,7 @@ const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "CodeLove — 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "CodeLove — Free Online Tools for Code Lovers",
+    default: "CodeLove: Free Online Tools for Video, Audio, Images & 3D",
     template: "%s · CodeLove",
   },
   description: DESCRIPTION,
@@ -124,14 +124,14 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE,
     siteName: "CodeLove",
-    title: "CodeLove — Everything You Need. One Platform.",
+    title: "CodeLove: Free Online Tools for Video, Audio, Images & 3D",
     description: DESCRIPTION,
     locale: "en_US",
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CodeLove — Everything You Need. One Platform.",
+    title: "CodeLove: Free Online Tools for Video, Audio, Images & 3D",
     description: DESCRIPTION,
     images: [OG_IMAGE.url],
   },
@@ -195,7 +195,7 @@ const jsonLd = {
       name: "CodeLove",
       legalName: "CodeLove",
       alternateName: ["Code Love", "CodeLove Tools"],
-      slogan: "Everything You Need. One Platform.",
+      slogan: "Free online tools for video, audio and images. No upload, no sign-up.",
       foundingDate: "2024",
       foundingLocation: { "@type": "Country", name: "India" },
       url: SITE,

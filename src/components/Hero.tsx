@@ -9,8 +9,8 @@ const pick = (slug: string) => products.find((p) => p.slug === slug) ?? products
 const floating = [
   { slug: "voltarc", className: "left-[6%] top-[20%]", delay: "0s", anim: "animate-float" },
   { slug: "apps", className: "right-[6%] top-[20%]", delay: "0.8s", anim: "animate-float-slow" },
-  { slug: "satisfying-video-maker", className: "left-[6%] bottom-[16%]", delay: "1.4s", anim: "animate-float-slow" },
-  { slug: "webly", className: "right-[6%] bottom-[14%]", delay: "0.4s", anim: "animate-float" },
+  { slug: "noiseremover", className: "left-[6%] bottom-[16%]", delay: "1.4s", anim: "animate-float-slow" },
+  { slug: "minisites", className: "right-[6%] bottom-[14%]", delay: "0.4s", anim: "animate-float" },
 ];
 
 const trust = ["Developers", "Creators", "Students", "Marketers", "Designers", "Educators"];
@@ -53,13 +53,13 @@ export default function Hero() {
       <div className="container-px mx-auto max-w-4xl text-center">
         <Reveal>
           <Link
-            href="/tools"
+            href="/products/noiseremover"
             className="group inline-flex items-center gap-2 rounded-full border border-[var(--surface-border)] bg-[var(--surface)] py-1.5 pl-1.5 pr-4 text-sm backdrop-blur"
           >
             <span className="rounded-full bg-gradient-to-r from-primary to-secondary px-2.5 py-0.5 text-xs font-semibold text-white">
               New
             </span>
-            <span className="text-[var(--text-muted)]">8 Built-in Tools, VOLTARC Arcade &amp; CodeLove Apps</span>
+            <span className="text-[var(--text-muted)]">Noise Remover: free AI background noise removal</span>
             <Icon name="arrowRight" size={14} className="text-[var(--text-faint)] transition group-hover:translate-x-0.5" />
           </Link>
         </Reveal>
@@ -69,9 +69,9 @@ export default function Hero() {
             <span className="mb-4 block font-[family-name:var(--font-sans)] text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)] sm:text-base">
               CodeLove · Free online tools for code lovers
             </span>
-            Everything You Need.
+            Free Online Tools for Video, Audio &amp; Images
             <br />
-            <span className="text-gradient">One Platform.</span>
+            <span className="text-gradient">No Upload. No Sign-up.</span>
           </h1>
         </Reveal>
 
@@ -90,8 +90,9 @@ export default function Hero() {
 
         <Reveal delay={200}>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-            Run browser-local image, video bitrate, and SEO utilities right here on codelove.in — or launch VOLTARC,
-            Satisfying Video Maker, Webly, Android Apps, 3D models, and creative studios across desktop &amp; mobile.
+            Cut videos into Shorts, remove background noise, turn video into GIFs, build a small website or link-in-bio
+            page, download free 3D models and play browser games — {products.length} free apps by CodeLove, most of them
+            running right in your browser.
           </p>
         </Reveal>
 
