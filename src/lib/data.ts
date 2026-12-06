@@ -1,5 +1,6 @@
 import type { IconName } from "@/components/Icon";
 import { newArticles, newBlogs } from "./articles-new";
+import { deepGuides } from "./articles-deep";
 
 /* ------------------------------------------------------------------ */
 /*  Products                                                           */
@@ -716,60 +717,8 @@ export type Article = {
 };
 
 export const articles: Article[] = [
+  ...deepGuides,
   ...newArticles,
-  {
-    slug: "what-is-a-glb-file",
-    title: "What Is a GLB File? 3D Models for the Web Explained",
-    excerpt:
-      "GLB is the single-file format behind most 3D on the web. Learn what is inside one, how it relates to glTF, and where you can open it.",
-    category: "3D Models",
-    readingTime: "6 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-indigo-500 to-violet-600",
-    icon: "box",
-    featured: true,
-    image: "/images/screens/models-1.jpg",
-    intro:
-      "If you have downloaded a 3D model recently, there is a good chance it ended in .glb. The format has quietly become the standard way to move 3D models between tools and onto web pages. Here is what it is and why it took over.",
-    takeaways: [
-      "GLB is the binary, single-file version of glTF 2.0, an open standard.",
-      "One file holds the mesh, materials, textures and animations.",
-      "It is built for real-time use, so files stay small and load fast.",
-      "Browsers, 3D editors and game engines can all read it.",
-    ],
-    content: [
-      {
-        heading: "glTF and GLB in plain language",
-        paragraphs: [
-          "glTF is an open, royalty-free format for 3D scenes and models, maintained by the Khronos Group. A plain glTF model is usually several files: a JSON file describing the scene, a binary file with the geometry, and separate image files for the textures.",
-          "GLB is the same data packed into one binary container. Nothing is lost and nothing is added — it is simply easier to share, because there are no loose texture folders to forget or links to break.",
-        ],
-      },
-      {
-        heading: "What is inside a GLB",
-        paragraphs: [
-          "A GLB can carry everything a model needs: the mesh (its triangles), the materials that describe how surfaces react to light, the texture images, and optionally a skeleton and animation clips for characters that move.",
-          "Two numbers tell you most of what you need to know before using one: the triangle count, which affects how heavy the model is to draw, and the file size, which affects how long it takes to download.",
-        ],
-      },
-      {
-        heading: "Where GLB files work",
-        paragraphs: [
-          "Because glTF is an open standard, support is wide. Web libraries such as three.js load GLB directly in the browser, 3D editors such as Blender import and export it, and game engines read it either natively or through an importer.",
-          "That makes it a safe choice when you do not yet know where a model will end up: the same file can be previewed on a web page today and dropped into a game project tomorrow.",
-        ],
-      },
-      {
-        heading: "Try it with a real model",
-        paragraphs: [
-          "The easiest way to understand the format is to open one. Every model in the CodeLove 3D Models library is a single .glb file with its textures inside, and each model page shows a live 3D preview next to its triangle count, size and licence.",
-          "Pick something simple, rotate it in the viewer, then download it and open it in your own tool. Once you have seen one file travel from a web page into your project, the format stops being mysterious.",
-        ],
-      },
-    ],
-  },
   {
     slug: "how-to-convert-video-to-gif",
     title: "How to Convert Video to GIF (The Right Way)",
@@ -863,58 +812,6 @@ export const articles: Article[] = [
         paragraphs: [
           "The Video to Frame tool on Video to Images extracts frames from MP4, WebM or MOV files at 10, 30 or 60 frames per second and saves them as JPG, PNG or WebP. The video is processed on your own device, so nothing is uploaded.",
           "Drop the file in, choose the rate and format, and download the frames you need.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "how-to-use-free-3d-models",
-    title: "How to Use Free 3D Models in Your Game or Web Project",
-    excerpt:
-      "Free does not always mean no rules. Learn how to choose models that fit your project, read their licences and credit authors correctly.",
-    category: "3D Models",
-    readingTime: "7 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-violet-500 to-fuchsia-600",
-    icon: "layers",
-    image: "/images/screens/models-1.jpg",
-    intro:
-      "Free 3D model libraries can save weeks of work on a game, a prototype or a web experience. Getting real value from them comes down to three things: picking models that suit real-time use, understanding the licence, and keeping your credits in order.",
-    takeaways: [
-      "Check the licence on every model before you build on it.",
-      "CC0 and public-domain models need no credit; CC BY models do.",
-      "Triangle count and file size decide how well a model performs.",
-      "Models from one kit share a style, so scenes look consistent.",
-    ],
-    content: [
-      {
-        heading: "Start with the licence",
-        paragraphs: [
-          "Open licences are what make free models usable, and they are not all the same. CC0 and public-domain models can be used for anything with no credit required. MIT-licensed models can be used and modified freely as long as the licence notice stays with them. CC BY models ask you to credit the author, and CC BY-ND models also ask you to share them only unmodified.",
-          "All of these allow commercial use, but the conditions differ. In the CodeLove 3D Models library each model page shows its exact licence, so check it there rather than assuming.",
-        ],
-      },
-      {
-        heading: "Choose models that fit real-time use",
-        paragraphs: [
-          "A model made for a film render can bring a browser or a phone to its knees. For games and web pages, look at the triangle count and file size first. Low-poly kits with a few hundred or a few thousand triangles per object let you fill a whole scene without frame-rate problems.",
-          "Style matters as much as performance. Models from the same collection are designed to sit together, so building a scene from one or two kits looks far more coherent than mixing a dozen unrelated sources.",
-        ],
-      },
-      {
-        heading: "Preview before you download",
-        paragraphs: [
-          "Thumbnails hide a lot. Rotating a model in a 3D viewer shows you the back, the underside and how the materials react to light — the things you only otherwise discover after importing it.",
-          "If you need several models from one collection, downloading the whole pack saves time. In the 3D Models library each collection can be downloaded as a single .zip that includes the licence and an attribution file.",
-        ],
-      },
-      {
-        heading: "Keep your credits in order",
-        paragraphs: [
-          "The simplest habit is to keep a credits file in your project from day one. Each time you add a model that needs attribution, add a line with the model name, the author and the licence.",
-          "When you ship, that file becomes your credits screen or your about page. It takes a minute per model and saves an uncomfortable scramble at release time.",
         ],
       },
     ],
@@ -1924,6 +1821,14 @@ export const blogCategories = ["All", "Announcements", "Updates", "Engineering",
 /* ------------------------------------------------------------------ */
 /*  Stats                                                              */
 /* ------------------------------------------------------------------ */
+// Reading time is worked out from the real word count (about 200 words a minute), never typed by hand.
+function readingTimeOf(a: Article) {
+  const text = [a.intro, ...a.takeaways, ...a.content.flatMap((s) => [s.heading, ...s.paragraphs])].join(" ");
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return `${Math.max(1, Math.round(words / 200))} min read`;
+}
+for (const a of [...articles, ...blogs]) a.readingTime = readingTimeOf(a);
+
 export const stats: Stat[] = [
   { get value() { return products.length; }, suffix: "+", label: "Products & tools" },
   { get value() { return articles.length; }, suffix: "+", label: "Guides & articles" },
