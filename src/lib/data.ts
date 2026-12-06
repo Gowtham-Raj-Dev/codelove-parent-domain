@@ -665,7 +665,7 @@ export type Value = { icon: IconName; title: string; text: string };
 export const values: Value[] = [
   { icon: "cloud", title: "Cloud based", text: "Access every tool from any browser, on any device, with nothing to install or update." },
   { icon: "zap", title: "Blazing fast", text: "Edge-delivered and heavily optimised for near-instant loads and smooth interactions." },
-  { icon: "shield", title: "Secure by design", text: "HTTPS everywhere, hardened infrastructure and regular security reviews across products." },
+  { icon: "shield", title: "Secure by design", text: "Static sites served over HTTPS, and most tools need no account, so there is no password to leak." },
   { icon: "lock", title: "Privacy first", text: "Most tools process your files locally in the browser — your data rarely leaves your device." },
   { icon: "gift", title: "Genuinely free", text: "Core tools are free to use with no forced sign-ups, no trials and no hidden paywalls." },
   { icon: "smartphone", title: "Fully responsive", text: "Pixel-perfect experiences from small phones to ultrawide desktop displays." },

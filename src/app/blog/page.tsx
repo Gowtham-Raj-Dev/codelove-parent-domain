@@ -46,8 +46,8 @@ export default function BlogPage() {
                 Learn something new in <span className="theme-text-gradient">every read</span>
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
-                In-depth guides and explainers written and reviewed by practitioners — with authors,
-                publish dates and last-updated timestamps so you always read current, trustworthy content.
+                In-depth guides and explainers written by Gowtham, the developer who builds the CodeLove
+                tools — every one with its publish date and last-updated date.
               </p>
             </Reveal>
           </div>

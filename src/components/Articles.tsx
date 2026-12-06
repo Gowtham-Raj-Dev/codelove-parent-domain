@@ -70,7 +70,7 @@ export default function Articles() {
         <SectionHeading
           eyebrow="Blog & Articles"
           title={<>Learn something new in <span className="text-gradient">every read</span></>}
-          description="Original, in-depth articles written and reviewed by practitioners — with authors, publish dates and last-updated timestamps so you always read current, trustworthy content."
+          description="Original, in-depth articles written by Gowtham, the developer who builds these tools — every one with its publish date and last-updated date."
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
