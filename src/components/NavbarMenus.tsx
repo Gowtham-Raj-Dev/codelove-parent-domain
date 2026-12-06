@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks, products, type Product } from "@/lib/data";
@@ -47,10 +47,6 @@ const RECENT_SLUGS = new Set(["noiseremover", "minisites"]);
 /** Both menus use the same black panel in light and dark themes. */
 const PANEL =
   "absolute top-full z-50 mt-6 overflow-hidden rounded-2xl border border-white/10 bg-black text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]";
-
-function getHost(url: string): string {
-  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-}
 
 /** The groups above, plus a "More" group for any product not listed in one, so a new product is never left out. */
 function appGroups(bySlug: Map<string, Product>) {
@@ -323,108 +319,129 @@ export function DesktopNavMenus() {
   );
 }
 
-export function MobileNavMenus({ onClose }: { onClose: () => void }) {
-  const [section, setSection] = useState<MenuKey>("tools");
-
-  const secondaryLinks = navLinks.filter(
-    (l) => l.href !== "/tools" && l.href !== "/products"
+function MobileSection({
+  title,
+  count,
+  open,
+  onToggle,
+  children,
+}: {
+  title: string;
+  count: number;
+  open: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="border-b border-white/10 last:border-b-0">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={onToggle}
+        className="flex w-full items-center justify-between px-2 py-3.5 text-left"
+      >
+        <span className="flex items-center gap-2 text-[15px] font-semibold text-white">
+          {title}
+          <span className="rounded-md bg-white/10 px-1.5 py-px text-[11px] font-medium text-neutral-300">{count}</span>
+        </span>
+        <Icon
+          name="chevronDown"
+          size={18}
+          className={`text-neutral-400 transition-transform duration-200 ${open ? "rotate-180 text-white" : ""}`}
+        />
+      </button>
+      {open && <div className="pb-4">{children}</div>}
+    </div>
   );
+}
+
+export function MobileNavMenus({ onClose }: { onClose: () => void }) {
+  const [section, setSection] = useState<MenuKey>("apps");
+  const bySlug = new Map(products.map((p) => [p.slug, p]));
+  const groups = appGroups(bySlug);
+  const secondaryLinks = navLinks.filter((l) => l.href !== "/tools" && l.href !== "/products");
+  const toggle = (k: MenuKey) => setSection((s) => (s === k ? null : k));
 
   return (
-    <div className="space-y-1">
-      <button
-        type="button"
-        onClick={() => setSection((s) => (s === "tools" ? null : "tools"))}
-        className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-[var(--text)] hover:bg-[var(--surface)]"
-      >
-        <span>Built-in Tools (8)</span>
-        <Icon
-          name="chevronDown"
-          size={16}
-          className={`transition-transform ${section === "tools" ? "rotate-180 text-primary" : ""}`}
-        />
-      </button>
-      {section === "tools" && (
-        <div className="space-y-1.5 px-2 pb-2">
-          <div className="grid grid-cols-2 gap-1">
-            {TOOLS_META.map((tool) => (
-              <Link
-                key={tool.id}
-                href={tool.id === "image" ? "/tools" : `/tools?tab=${tool.id}`}
-                onClick={onClose}
-                className="flex items-center gap-2 rounded-lg bg-[var(--surface)] px-2.5 py-2 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)]"
-              >
-                <Icon name={tool.icon} size={13} className="text-primary shrink-0" />
-                <span className="truncate">{tool.shortLabel}</span>
-              </Link>
-            ))}
-          </div>
-          <Link
-            href="/tools"
-            onClick={onClose}
-            className="flex items-center justify-between rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary"
-          >
-            <span>Open Full Tools Workbench</span>
-            <Icon name="arrowRight" size={13} />
-          </Link>
-        </div>
-      )}
-
-      <button
-        type="button"
-        onClick={() => setSection((s) => (s === "apps" ? null : "apps"))}
-        className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-[var(--text)] hover:bg-[var(--surface)]"
-      >
-        <span>Studio Subdomains ({products.length})</span>
-        <Icon
-          name="chevronDown"
-          size={16}
-          className={`transition-transform ${section === "apps" ? "rotate-180 text-primary" : ""}`}
-        />
-      </button>
-      {section === "apps" && (
-        <div className="space-y-1.5 px-2 pb-2">
-          <div className="grid max-h-60 grid-cols-1 gap-1 overflow-y-auto">
-            {products.map((app) => (
-              <a
-                key={app.slug}
-                href={app.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={onClose}
-                className="flex items-center justify-between rounded-lg bg-[var(--surface)] px-3 py-2 text-xs"
-              >
-                <span className="flex items-center gap-2 font-medium text-[var(--text)]">
-                  <ProductLogo product={app} size={20} />
-                  {app.name}
-                </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-primary">
-                  {getHost(app.url)} <Icon name="arrowUpRight" size={11} />
-                </span>
-              </a>
-            ))}
-          </div>
+    <div>
+      <MobileSection title="Studio Apps" count={products.length} open={section === "apps"} onToggle={() => toggle("apps")}>
+        <div className="space-y-4">
+          {groups.map((g) => (
+            <div key={g.title}>
+              <p className="mb-1.5 flex items-center gap-1.5 px-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-neutral-500">
+                <Icon name={g.icon} size={12} />
+                {g.title}
+              </p>
+              <div className="grid grid-cols-2 gap-1.5">
+                {g.list.map((app) => (
+                  <a
+                    key={app.slug}
+                    href={app.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={onClose}
+                    className="flex min-w-0 items-center gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.03] p-2.5 transition active:bg-white/[0.08]"
+                  >
+                    <ProductLogo product={app} size={30} className="shrink-0" />
+                    <span className="min-w-0">
+                      <span className="line-clamp-2 block text-[13px] font-semibold leading-tight text-white">{app.name}</span>
+                      {RECENT_SLUGS.has(app.slug) && <span className="text-[11px] font-medium text-primary">New</span>}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
           <Link
             href="/products"
             onClick={onClose}
-            className="flex items-center justify-between rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary"
+            className="flex items-center justify-between rounded-xl bg-white/[0.06] px-3.5 py-3 text-sm font-semibold text-white"
           >
-            <span>All {products.length} Apps &amp; Subdomain Guides</span>
-            <Icon name="arrowRight" size={13} />
+            See all {products.length} apps
+            <Icon name="arrowRight" size={15} />
           </Link>
         </div>
-      )}
+      </MobileSection>
 
-      {secondaryLinks.map((l) => (
+      <MobileSection title="Built-in Tools" count={TOOLS_META.length} open={section === "tools"} onToggle={() => toggle("tools")}>
+        <div className="grid grid-cols-2 gap-1.5">
+          {TOOLS_META.map((tool) => (
+            <Link
+              key={tool.id}
+              href={tool.id === "image" ? "/tools" : `/tools?tab=${tool.id}`}
+              onClick={onClose}
+              className="flex min-w-0 items-center gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.03] p-2.5 transition active:bg-white/[0.08]"
+            >
+              <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-lg bg-white/[0.08] text-neutral-200">
+                <Icon name={tool.icon} size={15} />
+              </span>
+              <span className="truncate text-[13px] font-semibold text-white">{tool.shortLabel}</span>
+            </Link>
+          ))}
+        </div>
         <Link
-          key={l.href}
-          href={l.href}
+          href="/tools"
           onClick={onClose}
-          className="block rounded-xl px-4 py-3 text-sm font-medium text-[var(--text-muted)] transition hover:bg-[var(--surface)] hover:text-[var(--text)]"
+          className="mt-3 flex items-center justify-between rounded-xl bg-white/[0.06] px-3.5 py-3 text-sm font-semibold text-white"
         >
-          {l.label}
+          Open workbench
+          <Icon name="arrowRight" size={15} />
         </Link>
-      ))}
+      </MobileSection>
+
+      <div className="py-2">
+        {secondaryLinks.map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            onClick={onClose}
+            className="flex items-center justify-between rounded-xl px-2 py-3 text-[15px] font-medium text-neutral-300 transition active:bg-white/[0.06]"
+          >
+            {l.label}
+            <Icon name="arrowRight" size={15} className="text-neutral-600" />
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }

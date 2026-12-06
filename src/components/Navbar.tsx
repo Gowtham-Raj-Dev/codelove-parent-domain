@@ -183,6 +183,16 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // While the mobile menu is open, the page behind it stays still and only the menu scrolls.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -256,12 +266,12 @@ export default function Navbar() {
 
           {/* Mobile menu */}
           {open && (
-            <div className="mt-2 overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-[var(--bg-elevated)] p-2 shadow-[var(--shadow-soft)] lg:hidden">
+            <div className="mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-black px-3 pb-3 pt-1 text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] lg:hidden">
               <MobileNavMenus onClose={() => setOpen(false)} />
               <Link
                 href="/products"
                 onClick={() => setOpen(false)}
-                className="mt-2 flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-primary to-secondary px-4 py-3 text-sm font-semibold text-white"
+                className="mt-1 flex items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-black"
               >
                 Get Started <Icon name="arrowRight" size={16} />
               </Link>
