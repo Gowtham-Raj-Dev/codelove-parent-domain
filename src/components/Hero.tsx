@@ -54,13 +54,16 @@ export default function Hero() {
         <Reveal>
           <Link
             href="/products/noiseremover"
-            className="group inline-flex items-center gap-2 rounded-full border border-[var(--surface-border)] bg-[var(--surface)] py-1.5 pl-1.5 pr-4 text-sm backdrop-blur"
+            className="group inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-full border border-[var(--surface-border)] bg-[var(--surface)] py-1.5 pl-1.5 pr-3.5 text-[13px] backdrop-blur sm:pr-4 sm:text-sm"
           >
-            <span className="rounded-full bg-gradient-to-r from-primary to-secondary px-2.5 py-0.5 text-xs font-semibold text-white">
+            <span className="shrink-0 rounded-full bg-gradient-to-r from-primary to-secondary px-2.5 py-0.5 text-xs font-semibold text-white">
               New
             </span>
-            <span className="text-[var(--text-muted)]">Noise Remover: free AI background noise removal</span>
-            <Icon name="arrowRight" size={14} className="text-[var(--text-faint)] transition group-hover:translate-x-0.5" />
+            <span className="min-w-0 truncate text-[var(--text-muted)]">
+              <span className="sm:hidden">Free AI Noise Remover is here</span>
+              <span className="hidden sm:inline">Noise Remover: free AI background noise removal</span>
+            </span>
+            <Icon name="arrowRight" size={14} className="shrink-0 text-[var(--text-faint)] transition group-hover:translate-x-0.5" />
           </Link>
         </Reveal>
 
