@@ -1633,6 +1633,6 @@ export const stats: Stat[] = [
   { get value() { return products.length; }, suffix: "+", label: "Products & tools" },
   { get value() { return articles.length; }, suffix: "+", label: "Guides & articles" },
   { value: 8, suffix: "", label: "Built-in browser tools" },
-  { value: 100, suffix: "%", label: "Free · no sign-up" },
+  { value: 100, suffix: "%", label: "Free to use" },
   { value: 0, suffix: "", label: "Paywalls or watermarks" },
 ];

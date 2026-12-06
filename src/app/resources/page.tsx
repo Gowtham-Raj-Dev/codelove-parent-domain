@@ -167,7 +167,7 @@ export default function ResourcesPage() {
                   Ready to put it all to work?
                 </h2>
                 <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
-                  Jump into any of our {products.length} free tools and start building right now — no sign-up, no limits.
+                  Jump into any of our {products.length} free tools and start building right now, free.
                 </p>
                 <Link
                   href="/products"

@@ -27,7 +27,7 @@ const geistMono = Geist_Mono({
 
 const SITE = "https://codelove.in";
 const DESCRIPTION =
-  "Free online tools for video, audio and images: cut Shorts, remove background noise, convert video to GIF, AI video maker, small website builder, free 3D models and games. No upload, no sign-up.";
+  "Free online tools for video, audio and images: cut Shorts, remove background noise, convert video to GIF, AI video maker, small website builder, link in bio, free 3D models and browser games.";
 
 const NETWORK_URLS = [
   "https://gowtham.codelove.in",
@@ -195,7 +195,7 @@ const jsonLd = {
       name: "CodeLove",
       legalName: "CodeLove",
       alternateName: ["Code Love", "CodeLove Tools"],
-      slogan: "Free online tools for video, audio and images. No upload, no sign-up.",
+      slogan: "Free online tools for video, audio, images and 3D.",
       foundingDate: "2024",
       foundingLocation: { "@type": "Country", name: "India" },
       url: SITE,

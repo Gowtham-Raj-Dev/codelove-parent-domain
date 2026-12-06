@@ -71,7 +71,7 @@ export default function Hero() {
             </span>
             Free Online Tools for Video, Audio &amp; Images
             <br />
-            <span className="text-gradient">No Upload. No Sign-up.</span>
+            <span className="text-gradient">Shorts, GIFs, 3D &amp; More</span>
           </h1>
         </Reveal>
 

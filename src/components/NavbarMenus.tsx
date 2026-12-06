@@ -224,7 +224,7 @@ export function DesktopNavMenus() {
                         </span>
                       </p>
                       <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                        Free tools, each on its own subdomain. Most run in your browser with nothing uploaded.
+                        Free tools, each on its own subdomain. Pick one to open it.
                       </p>
                     </div>
                     <Link

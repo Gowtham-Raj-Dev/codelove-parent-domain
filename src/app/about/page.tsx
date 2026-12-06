@@ -135,7 +135,7 @@ export default function AboutPage() {
                   Try what I&apos;ve built so far
                 </h2>
                 <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
-                  {products.length} free tools plus the built-in toolkit — no sign-up, no limits. Have an idea or found a bug?
+                  {products.length} free tools plus the built-in toolkit, all free to use. Have an idea or found a bug?
                   I&apos;d love to hear from you.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
