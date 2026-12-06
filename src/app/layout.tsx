@@ -45,6 +45,7 @@ const NETWORK_URLS = [
   "https://voltarc.codelove.in",
   "https://iloveconvert.codelove.in",
   "https://minisites.codelove.in",
+  "https://noiseremover.codelove.in",
   "https://apps.codelove.in",
 ];
 // Default social preview image (public/og.png, 1200x630). Pages without their own image fall back to it.
@@ -164,6 +165,7 @@ const SITE_NAV = [
   { name: "Satisfying Video Maker", description: "Create 60 FPS geometric physics and ASMR video loops with collision audio.", url: "https://satisfying-video-maker.codelove.in" },
   { name: "Webly Analytics & SEO", description: "Inspect Search Console, Analytics, AdSense, and 30+ SEO checks in one dashboard.", url: "https://webly.codelove.in" },
   { name: "Minisites — Small Website Builder", description: "Build a free small website with story, gallery, products, reviews and socials at minisites.codelove.in/yourname.", url: "https://minisites.codelove.in" },
+  { name: "Noise Remover — Free AI Noise Remover & Audio Tools", description: "Remove background noise, hum and hiss from voice and video with AI in the browser, plus a voice enhancer, audio cutter, splitter, joiner and converter. Nothing is uploaded.", url: "https://noiseremover.codelove.in" },
   { name: "ILoveConvert", description: "54 browser-local file, PDF, image, and utility converters with zero uploads.", url: "https://iloveconvert.codelove.in" },
   { name: "Free AI Video Maker", description: "Type a script, get a talking cartoon or text video with AI voices — free, no watermark.", url: "https://videomaker.codelove.in" },
   { name: "Video Cut — Shorts Cutter", description: "Split and crop videos into 9:16 YouTube Shorts & Reels.", url: "https://videocut.codelove.in" },

@@ -1631,6 +1631,7 @@ export const footerColumns = [
       { label: "JavaPlay", href: "/products/javaplay" },
       { label: "Webly – Website Tools", href: "https://webly.codelove.in" },
       { label: "Minisites – Small Website", href: "https://minisites.codelove.in" },
+      { label: "Noise Remover", href: "https://noiseremover.codelove.in" },
       { label: "All Products", href: "/products" },
     ],
   },

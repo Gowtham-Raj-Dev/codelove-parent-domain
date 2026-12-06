@@ -12,6 +12,7 @@ const networkSites = [
   { label: "Satisfying Video Maker: physics & ASMR studio", href: "https://satisfying-video-maker.codelove.in" },
   { label: "Webly: website tools — analytics, SEO audit & site checks", href: "https://webly.codelove.in" },
   { label: "Minisites: free small website builder", href: "https://minisites.codelove.in" },
+  { label: "Noise Remover: free AI noise remover", href: "https://noiseremover.codelove.in" },
   { label: "Free 3D browser games", href: "https://games.codelove.in" },
   { label: "Link in bio page builder", href: "https://linkinbio.codelove.in" },
   { label: "Video to GIF converter", href: "https://videotogif.codelove.in" },
