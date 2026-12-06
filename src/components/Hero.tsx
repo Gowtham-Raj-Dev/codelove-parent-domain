@@ -65,10 +65,7 @@ export default function Hero() {
         </Reveal>
 
         <Reveal delay={80}>
-          <h1 className="mt-6 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7.5xl">
-            <span className="mb-4 block font-[family-name:var(--font-sans)] text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)] sm:text-base">
-              CodeLove · Free online tools for code lovers
-            </span>
+          <h1 className="mt-7 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7.5xl">
             Free Online Tools for Video, Audio &amp; Images
             <br />
             <span className="text-gradient">Shorts, GIFs, 3D &amp; More</span>
