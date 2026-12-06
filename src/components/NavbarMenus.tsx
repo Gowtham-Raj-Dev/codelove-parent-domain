@@ -44,8 +44,9 @@ const FEATURED_SLUG = "noiseremover";
 /** Only the latest launches get a "New" badge in the menu, so the badge still means something. */
 const RECENT_SLUGS = new Set(["noiseremover", "minisites"]);
 
+/** Both menus use the same black panel in light and dark themes. */
 const PANEL =
-  "absolute top-full z-50 mt-3 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_30px_80px_-24px_rgba(15,23,42,0.35)] dark:border-white/10 dark:bg-[#0b0f17] dark:shadow-[0_30px_80px_-24px_rgba(0,0,0,0.85)]";
+  "absolute top-full z-50 mt-6 overflow-hidden rounded-2xl border border-white/10 bg-black text-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]";
 
 function getHost(url: string): string {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -71,19 +72,17 @@ function AppCard({ app, onPick }: { app: Product; onPick: () => void }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={onPick}
-      className="group flex items-start gap-3 rounded-xl p-3 transition hover:bg-slate-50 dark:hover:bg-white/[0.04]"
+      className="group flex items-start gap-3 rounded-xl p-3 transition hover:bg-white/[0.06]"
     >
       <ProductLogo product={app} size={40} className="shrink-0" />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-slate-900 transition group-hover:text-primary dark:text-white">
-            {app.name}
-          </span>
+          <span className="text-sm font-semibold text-white">{app.name}</span>
           {RECENT_SLUGS.has(app.slug) && (
-            <span className="rounded-md bg-primary/10 px-1.5 py-px text-[10px] font-semibold text-primary">New</span>
+            <span className="rounded-md bg-white/10 px-1.5 py-px text-[10px] font-semibold text-white/80">New</span>
           )}
         </span>
-        <span className="mt-0.5 line-clamp-2 block text-[12.5px] leading-snug text-slate-500 dark:text-slate-400">
+        <span className="mt-0.5 line-clamp-2 block text-[12.5px] leading-snug text-neutral-400 transition group-hover:text-neutral-300">
           {app.tagline}
         </span>
       </span>
@@ -117,7 +116,7 @@ function MenuButton({
       <Icon
         name="chevronDown"
         size={14}
-        className={`transition-transform duration-150 ${open ? "rotate-180 text-primary" : "opacity-70"}`}
+        className={`transition-transform duration-150 ${open ? "rotate-180" : "opacity-70"}`}
       />
     </button>
   );
@@ -164,13 +163,11 @@ export function DesktopNavMenus() {
 
         {openMenu === "tools" && (
           <div className={`${PANEL} left-0 w-[620px]`}>
-            <div className="flex items-center justify-between px-6 pb-3 pt-5">
-              <div>
-                <p className="text-[15px] font-semibold tracking-tight text-slate-900 dark:text-white">Built-in tools</p>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                  {TOOLS_META.length} quick tools that work right here on codelove.in
-                </p>
-              </div>
+            <div className="px-6 pb-3 pt-5">
+              <p className="text-[15px] font-semibold tracking-tight text-white">Built-in tools</p>
+              <p className="mt-0.5 text-xs text-neutral-400">
+                {TOOLS_META.length} quick tools that work right here on codelove.in
+              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-1 px-3 pb-3">
@@ -179,16 +176,14 @@ export function DesktopNavMenus() {
                   key={tool.id}
                   href={tool.id === "image" ? "/tools" : `/tools?tab=${tool.id}`}
                   onClick={close}
-                  className="group flex items-center gap-3 rounded-xl p-3 transition hover:bg-slate-50 dark:hover:bg-white/[0.04]"
+                  className="group flex items-center gap-3 rounded-xl p-3 transition hover:bg-white/[0.06]"
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600 transition group-hover:bg-primary group-hover:text-white dark:bg-white/[0.06] dark:text-slate-300">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-neutral-300 transition group-hover:border-white group-hover:bg-white group-hover:text-black">
                     <Icon name={tool.icon} size={18} />
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-sm font-semibold text-slate-900 dark:text-white">
-                      {tool.shortLabel}
-                    </span>
-                    <span className="block truncate text-[12.5px] text-slate-500 dark:text-slate-400">{tool.badge}</span>
+                    <span className="block truncate text-sm font-semibold text-white">{tool.shortLabel}</span>
+                    <span className="block truncate text-[12.5px] text-neutral-400">{tool.badge}</span>
                   </span>
                 </Link>
               ))}
@@ -197,10 +192,10 @@ export function DesktopNavMenus() {
             <Link
               href="/tools"
               onClick={close}
-              className="group flex items-center justify-between border-t border-slate-100 bg-slate-50/70 px-6 py-3.5 text-sm transition hover:bg-slate-100 dark:border-white/[0.06] dark:bg-white/[0.02] dark:hover:bg-white/[0.04]"
+              className="group flex items-center justify-between border-t border-white/10 bg-white/[0.03] px-6 py-3.5 text-sm transition hover:bg-white/[0.06]"
             >
-              <span className="text-slate-600 dark:text-slate-400">Use them all side by side in one workbench</span>
-              <span className="inline-flex items-center gap-1 font-semibold text-primary">
+              <span className="text-neutral-400">Use them all side by side in one workbench</span>
+              <span className="inline-flex items-center gap-1 font-semibold text-white">
                 Open workbench
                 <Icon name="arrowRight" size={14} className="transition group-hover:translate-x-0.5" />
               </span>
@@ -226,10 +221,10 @@ export function DesktopNavMenus() {
             return (
               <div className={`${PANEL} left-1/2 flex w-[880px] max-w-[calc(100vw-2rem)] -translate-x-1/2`}>
                 {/* Category rail */}
-                <div className="flex w-[240px] shrink-0 flex-col border-r border-slate-100 bg-slate-50/70 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]">
+                <div className="flex w-[240px] shrink-0 flex-col border-r border-white/10 bg-white/[0.03] p-3">
                   <div className="px-3 pb-3 pt-2">
-                    <p className="text-[15px] font-semibold tracking-tight text-slate-900 dark:text-white">Studio Apps</p>
-                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{products.length} free apps by CodeLove</p>
+                    <p className="text-[15px] font-semibold tracking-tight text-white">Studio Apps</p>
+                    <p className="mt-0.5 text-xs text-neutral-400">{products.length} free apps by CodeLove</p>
                   </div>
                   <div className="space-y-1">
                     {groups.map((g, i) => {
@@ -242,27 +237,23 @@ export function DesktopNavMenus() {
                           onFocus={() => setTab(i)}
                           onClick={() => setTab(i)}
                           className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
-                            on
-                              ? "bg-white shadow-sm ring-1 ring-slate-200/80 dark:bg-white/[0.07] dark:ring-white/10"
-                              : "hover:bg-white/60 dark:hover:bg-white/[0.03]"
+                            on ? "bg-white/[0.08] ring-1 ring-white/10" : "hover:bg-white/[0.04]"
                           }`}
                         >
                           <span
                             className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg transition ${
-                              on ? "bg-primary text-white" : "bg-slate-200/70 text-slate-500 dark:bg-white/[0.06] dark:text-slate-400"
+                              on ? "bg-white text-black" : "bg-white/[0.06] text-neutral-400"
                             }`}
                           >
                             <Icon name={g.icon} size={16} />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span
-                              className={`block text-sm font-semibold ${on ? "text-slate-900 dark:text-white" : "text-slate-700 dark:text-slate-300"}`}
-                            >
+                            <span className={`block text-sm font-semibold ${on ? "text-white" : "text-neutral-300"}`}>
                               {g.title}
                             </span>
-                            <span className="block truncate text-xs text-slate-500 dark:text-slate-500">{g.hint}</span>
+                            <span className="block truncate text-xs text-neutral-500">{g.hint}</span>
                           </span>
-                          <span className="text-xs font-medium tabular-nums text-slate-400">{g.list.length}</span>
+                          <span className="text-xs font-medium tabular-nums text-neutral-500">{g.list.length}</span>
                         </button>
                       );
                     })}
@@ -270,7 +261,7 @@ export function DesktopNavMenus() {
                   <Link
                     href="/products"
                     onClick={close}
-                    className="group mt-auto flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:text-primary dark:text-slate-300"
+                    className="group mt-auto flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-neutral-300 transition hover:text-white"
                   >
                     See all {products.length} apps
                     <Icon name="arrowRight" size={14} className="transition group-hover:translate-x-0.5" />
@@ -291,19 +282,19 @@ export function DesktopNavMenus() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={close}
-                      className="group mt-auto flex items-center gap-3 border-t border-slate-100 px-6 py-3.5 transition hover:bg-slate-50 dark:border-white/[0.06] dark:hover:bg-white/[0.03]"
+                      className="group mt-auto flex items-center gap-3 border-t border-white/10 px-6 py-3.5 transition hover:bg-white/[0.04]"
                     >
                       <span className="rounded-md bg-gradient-to-r from-primary to-secondary px-2 py-0.5 text-[11px] font-semibold text-white">
                         New
                       </span>
-                      <span className="min-w-0 flex-1 truncate text-sm text-slate-600 dark:text-slate-400">
-                        <span className="font-semibold text-slate-900 dark:text-white">{featured.name}</span>
+                      <span className="min-w-0 flex-1 truncate text-sm text-neutral-400">
+                        <span className="font-semibold text-white">{featured.name}</span>
                         {" · "}
                         {featured.tagline}
                       </span>
-                      <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-black transition group-hover:bg-neutral-200">
                         Try it free
-                        <Icon name="arrowUpRight" size={14} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        <Icon name="arrowUpRight" size={13} />
                       </span>
                     </a>
                   )}
