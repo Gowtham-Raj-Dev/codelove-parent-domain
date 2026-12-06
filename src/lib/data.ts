@@ -1,6 +1,7 @@
 import type { IconName } from "@/components/Icon";
 import { newArticles, newBlogs } from "./articles-new";
 import { deepGuides } from "./articles-deep";
+import { videoGuides } from "./articles-deep-video";
 
 /* ------------------------------------------------------------------ */
 /*  Products                                                           */
@@ -718,104 +719,8 @@ export type Article = {
 
 export const articles: Article[] = [
   ...deepGuides,
+  ...videoGuides,
   ...newArticles,
-  {
-    slug: "how-to-convert-video-to-gif",
-    title: "How to Convert Video to GIF (The Right Way)",
-    excerpt:
-      "GIFs are everywhere but easy to get wrong. Learn framerate, colour palettes and sizing so your loops look sharp and stay small.",
-    category: "Video",
-    readingTime: "7 min read",
-    author: "Gowtham",
-    published: "May 22, 2026",
-    updated: "Jun 18, 2026",
-    gradient: "from-rose-500 to-orange-600",
-    icon: "film",
-    featured: true,
-    image: "/images/video_to_gif_article.png",
-    intro:
-      "GIFs are the internet's favourite way to share a quick loop, but a careless conversion produces a huge, ugly file. A few simple choices around length, framerate and colour make all the difference between a crisp loop and a bloated mess.",
-    takeaways: [
-      "GIF is limited to 256 colours — palette choice is everything.",
-      "Shorter clips and lower framerates keep files small.",
-      "Trim tightly and size deliberately before converting.",
-      "For long or full-colour clips, consider a video format instead.",
-    ],
-    content: [
-      {
-        heading: "Understand GIF's limitations",
-        paragraphs: [
-          "The GIF format dates back decades and carries a hard limit: a maximum of 256 colours per frame. That's why gradients and video footage can look banded or grainy as a GIF. It also has no real compression for motion, so file sizes climb quickly with length and dimensions.",
-          "Knowing these constraints upfront is the key to working with the format instead of against it.",
-        ],
-      },
-      {
-        heading: "The settings that matter",
-        paragraphs: [
-          "Three dials control quality and size. Length: keep it to a few seconds — GIF is for moments, not scenes. Framerate: 10–15 fps is usually plenty and dramatically smaller than 30 fps. Dimensions: scale down to the size it'll actually display at rather than exporting full resolution.",
-          "A smart colour palette — optimised for the specific clip — also does a lot to keep the limited 256 colours looking clean.",
-        ],
-      },
-      {
-        heading: "When not to use a GIF at all",
-        paragraphs: [
-          "For anything longer than a few seconds or rich in colour, a short looping MP4 or WebM video will look far better and weigh a fraction as much. Most platforms now autoplay silent video loops that behave just like a GIF.",
-          "Reserve true GIFs for short, simple, widely-shareable loops where universal compatibility matters more than fidelity.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "how-to-extract-frames-from-video",
-    title: "How to Extract Frames from a Video",
-    excerpt:
-      "Turn a video into still images for thumbnails, storyboards or reference. Learn how frame rate and image format affect what you get.",
-    category: "Video",
-    readingTime: "6 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-fuchsia-500 to-rose-600",
-    icon: "image",
-    image: "/images/screens/videotoimages-1.jpg",
-    intro:
-      "A video is just a long stack of still images shown quickly. Pulling those images back out is useful more often than you might expect — for thumbnails, storyboards, reference stills or simply grabbing the one perfect moment.",
-    takeaways: [
-      "A video's frame rate decides how many stills each second contains.",
-      "Extracting at a lower rate gives fewer, more useful images.",
-      "JPG keeps files small; PNG keeps every pixel; WebP does both.",
-      "Browser-based extraction keeps your footage on your own device.",
-    ],
-    content: [
-      {
-        heading: "Why extract frames at all",
-        paragraphs: [
-          "The most common reason is a thumbnail: the best frame of a video is rarely the one a platform picks automatically. Frames are also handy for storyboards, for comparing a movement step by step, and for pulling reference images out of footage you shot yourself.",
-          "A screenshot can do this for a single moment, but it captures your screen rather than the video itself. Extracting frames gives you the actual image at the video's own resolution.",
-        ],
-      },
-      {
-        heading: "Frame rate decides how many images you get",
-        paragraphs: [
-          "A 30 fps video holds 30 images for every second, so a one-minute clip contains 1,800 frames. You almost never want all of them. Extracting at 10 frames per second gives you a manageable set that still covers the action; 30 or 60 is for when you need every step of a fast movement.",
-          "A good rule is to start low. If the moment you want falls between two extracted frames, run it again at a higher rate on just that part of the clip.",
-        ],
-      },
-      {
-        heading: "Pick the right image format",
-        paragraphs: [
-          "JPG produces the smallest files and is the sensible default when you are extracting many frames. PNG is lossless, which makes it the better choice for frames you plan to edit or that contain sharp text and graphics. WebP gives you small files with good quality and works in every modern browser.",
-        ],
-      },
-      {
-        heading: "Doing it in your browser",
-        paragraphs: [
-          "The Video to Frame tool on Video to Images extracts frames from MP4, WebM or MOV files at 10, 30 or 60 frames per second and saves them as JPG, PNG or WebP. The video is processed on your own device, so nothing is uploaded.",
-          "Drop the file in, choose the rate and format, and download the frames you need.",
-        ],
-      },
-    ],
-  },
   {
     slug: "how-link-in-bio-pages-boost-your-presence",
     title: "How Link in Bio Pages Boost Your Online Presence",
@@ -857,52 +762,6 @@ export const articles: Article[] = [
         paragraphs: [
           "Social platforms hide most of what happens after someone leaves their app. A bio page gives that visibility back: which links get the most taps, when your audience is active, and what content actually converts.",
           "That data lets you double down on what works and quietly retire what doesn't — turning your bio link from a static list into a growth tool.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "how-video-compression-works",
-    title: "How Video Compression Actually Works",
-    excerpt:
-      "From codecs and bitrate to keyframes and perceptual quality — a clear, visual explanation of how modern video compression shrinks files without wrecking quality.",
-    category: "Video",
-    readingTime: "11 min read",
-    author: "Gowtham",
-    published: "Jun 20, 2026",
-    updated: "Jun 30, 2026",
-    gradient: "from-rose-500 to-pink-600",
-    icon: "film",
-    featured: true,
-    image: "/images/videocompression.png",
-    intro:
-      "A single minute of raw 1080p video can weigh several gigabytes, yet the clips you stream every day are a tiny fraction of that. Compression is the magic in between. Here's how modern codecs shrink video dramatically while keeping it looking sharp.",
-    takeaways: [
-      "Codecs remove spatial and temporal redundancy the eye barely notices.",
-      "Keyframes store full images; other frames store only what changed.",
-      "Bitrate is the main dial trading file size against visual quality.",
-      "Newer codecs like AV1 and HEVC beat H.264 at the same quality.",
-    ],
-    content: [
-      {
-        heading: "Redundancy is the enemy of file size",
-        paragraphs: [
-          "Video is full of repetition. Within a single frame, large areas of similar colour repeat — that's spatial redundancy. Across frames, most of the picture stays the same from one moment to the next — that's temporal redundancy. Compression is fundamentally about detecting and removing this repetition.",
-          "On top of that, codecs exploit the limits of human vision: we notice changes in brightness far more than subtle shifts in colour, so encoders spend fewer bits on colour detail without you ever noticing.",
-        ],
-      },
-      {
-        heading: "Keyframes, predicted frames and motion",
-        paragraphs: [
-          "Rather than storing every frame as a full image, codecs use keyframes (I-frames) that hold a complete picture, followed by predicted frames (P- and B-frames) that only describe what changed. If a person walks across a static background, the encoder stores the moving pixels and reuses the rest.",
-          "This is why a talking-head video compresses far better than fast-action footage: less motion means less new information to store per frame.",
-        ],
-      },
-      {
-        heading: "Bitrate, codecs and the quality trade-off",
-        paragraphs: [
-          "Bitrate — how many bits per second the video uses — is your primary quality control. Too low and you get blocky artefacts and smearing; too high and files balloon with no visible benefit. Variable bitrate (VBR) spends more bits on complex scenes and fewer on simple ones for the best balance.",
-          "The codec matters just as much. H.264 is universally compatible, HEVC (H.265) and VP9 cut size significantly, and AV1 pushes efficiency further still. Newer codecs deliver the same quality at a lower bitrate — at the cost of more processing power to encode and decode.",
         ],
       },
     ],
@@ -955,102 +814,6 @@ export const articles: Article[] = [
         paragraphs: [
           "For photos, use JPG or lossy WebP. For screenshots, logos and graphics, use PNG or lossless WebP. If you need a transparent background, JPG is out.",
           "The same logic applies when you extract frames from a video: JPG for a large batch of stills, PNG for the few frames you plan to edit. Video to Images can export frames in all three formats, and its Image Compressor reduces the size of images you already have.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "how-to-make-a-gif-smaller",
-    title: "How to Make a GIF Smaller Without Ruining It",
-    excerpt:
-      "GIFs get heavy fast. Learn the four settings that control file size and when converting a GIF to video is the better answer.",
-    category: "Video",
-    readingTime: "6 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-rose-500 to-pink-600",
-    icon: "scissors",
-    image: "/images/screens/videotogif-1.jpg",
-    intro:
-      "A five-second GIF can easily weigh more than a minute of video. That is not a mistake in your export — it is how the format works. Once you know what drives the size, shrinking a GIF becomes a matter of choosing what to give up.",
-    takeaways: [
-      "GIF is an old format that stores frames inefficiently.",
-      "Dimensions, frame rate, length and colours control the size.",
-      "Halving the width cuts the pixels to a quarter.",
-      "For long clips, converting the GIF to video is far smaller.",
-    ],
-    content: [
-      {
-        heading: "Why GIFs are so heavy",
-        paragraphs: [
-          "GIF dates from 1987. It is limited to 256 colours per frame and compresses each frame much less cleverly than a modern video codec, which only stores what changed between frames.",
-          "The result is that every extra frame, pixel and colour costs real bytes. A GIF has no hidden efficiency to fall back on.",
-        ],
-      },
-      {
-        heading: "The four settings that matter",
-        paragraphs: [
-          "Dimensions come first: halving the width and height leaves a quarter of the pixels, and most GIFs are viewed small anyway. Frame rate is next — 10 to 15 frames per second looks smooth for most clips and halves the frame count compared with 30.",
-          "Length matters just as directly: trim to the moment that makes the point. Finally, reducing the number of colours shrinks each frame, though push it too far and you will see banding in gradients.",
-        ],
-      },
-      {
-        heading: "A sensible order to work in",
-        paragraphs: [
-          "Crop first, so you are not spending bytes on empty edges. Then resize to the size it will actually be shown at, and only then compress. Each step makes the next one more effective, and you avoid crushing the quality of pixels you were going to throw away.",
-        ],
-      },
-      {
-        heading: "When to use video instead",
-        paragraphs: [
-          "If a GIF is still too big after all that, the clip is probably too long for the format. Converting it to MP4 gives you the same looping picture at a fraction of the size.",
-          "Video to GIF includes separate GIF Crop, GIF Resize and GIF Compressor tools, plus GIF to Video for exactly this case. All of them run in your browser.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "best-video-formats-explained",
-    title: "Best Video Formats Explained: MP4 vs WebM vs MOV",
-    excerpt:
-      "Choosing the right container and codec affects quality, size and compatibility. Here's a practical breakdown for the web, social media and archiving.",
-    category: "Video",
-    readingTime: "9 min read",
-    author: "Gowtham",
-    published: "Jun 18, 2026",
-    updated: "Jun 28, 2026",
-    gradient: "from-fuchsia-500 to-purple-600",
-    icon: "film",
-    image: "/images/videoformats.png",
-    intro:
-      "MP4, WebM, MOV, MKV — the list of video formats is long and confusing. The key insight is that a format is really two things: a container and a codec. Understand that split and choosing the right one becomes simple.",
-    takeaways: [
-      "A container (MP4, WebM, MOV) holds video, audio and metadata together.",
-      "The codec (H.264, VP9, AV1) does the actual compression.",
-      "MP4 with H.264 is the safest, most compatible choice everywhere.",
-      "WebM is leaner for the web; MOV suits Apple editing workflows.",
-    ],
-    content: [
-      {
-        heading: "Container vs codec: the crucial distinction",
-        paragraphs: [
-          "A container is the wrapper — the .mp4 or .webm file — that bundles your video stream, audio stream, subtitles and metadata into one package. The codec is the algorithm that compresses the actual video inside. The same MP4 container can hold H.264, HEVC or AV1 video, which is why file extension alone doesn't tell the whole story.",
-          "When you pick a 'format', you're really choosing a container-plus-codec combination, and each pairing has different compatibility and efficiency characteristics.",
-        ],
-      },
-      {
-        heading: "The three formats compared",
-        paragraphs: [
-          "MP4 is the universal default. Paired with H.264, it plays on virtually every device, browser and platform ever made, which makes it the safest choice for sharing and social media. WebM, built around VP9 and AV1, is open, royalty-free and slightly more efficient — ideal for websites where you control playback.",
-          "MOV is Apple's QuickTime container, common in editing pipelines and screen recordings on macOS and iOS. It's excellent for editing but less friendly for distribution outside the Apple ecosystem.",
-        ],
-      },
-      {
-        heading: "Which one should you use?",
-        paragraphs: [
-          "For uploading to YouTube, Instagram or sending to a client: MP4 with H.264 every time. For a self-hosted website where load speed matters: WebM as the primary source with an MP4 fallback. For editing on a Mac before exporting: MOV is fine as an intermediate, but export to MP4 for delivery.",
-          "When in doubt, MP4 is rarely the wrong answer — its compatibility is unmatched.",
         ],
       },
     ],
@@ -1155,57 +918,6 @@ export const articles: Article[] = [
         paragraphs: [
           "Video to Images includes Image Crop, Image Resize and Image Compressor tools. Image Crop offers 1:1, 16:9 and 4:3 presets as well as a custom shape with a live preview.",
           "All three process the image on your own device, so your pictures are not uploaded.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "how-to-extract-audio-from-video-as-mp3",
-    title: "How to Extract Audio from a Video as MP3",
-    excerpt:
-      "Save the sound from a video as an MP3 for podcasts, notes or editing. Learn how audio sits inside a video file and what affects quality.",
-    category: "Video",
-    readingTime: "5 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-rose-500 to-pink-600",
-    icon: "play",
-    image: "/images/audio_extract.jpg",
-    intro:
-      "Sometimes the picture is not the part you need. A recorded talk makes a fine podcast episode, a voice note is easier to share as audio, and an interview is quicker to transcribe from a small sound file than from a large video.",
-    takeaways: [
-      "A video file is a container holding separate picture and sound tracks.",
-      "Extracting audio converts the sound track into a standalone MP3.",
-      "Quality cannot be higher than the audio in the original video.",
-      "Only extract audio from videos you own or may reuse.",
-    ],
-    content: [
-      {
-        heading: "How audio lives inside a video",
-        paragraphs: [
-          "Formats such as MP4, WebM and MOV are containers. Inside, the picture and the sound are stored as separate tracks that are played back in sync. Extracting the audio means reading the sound track and writing it out on its own.",
-          "Saving it as MP3 makes the result playable almost anywhere — phones, cars, editors and every podcast app.",
-        ],
-      },
-      {
-        heading: "What affects the quality",
-        paragraphs: [
-          "The audio in most videos is already compressed, so converting it to MP3 compresses it a second time. That is fine for speech and everyday listening, but it means the MP3 can never sound better than the video it came from.",
-          "For the same reason, start from the best copy you have. Extracting from the original recording will always beat extracting from a version that has been re-shared and re-compressed several times.",
-        ],
-      },
-      {
-        heading: "When it is useful",
-        paragraphs: [
-          "Common uses are turning recorded talks and lessons into audio you can listen to on the move, pulling narration out of a screen recording, and saving the sound from your own clips to reuse in an edit.",
-          "As with any media, the rule is simple: extract audio from videos you made or have permission to use. Music and speech in other people's videos are protected just like the picture is.",
-        ],
-      },
-      {
-        heading: "Doing it in your browser",
-        paragraphs: [
-          "The Video to MP3 tool on Video to Images takes an MP4, WebM or MOV file and saves its audio track as an MP3. The conversion runs in your browser, so the video is not uploaded anywhere.",
         ],
       },
     ],
