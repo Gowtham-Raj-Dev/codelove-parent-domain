@@ -684,7 +684,6 @@ export type Category = {
 export const categories: Category[] = [
   { icon: "film", title: "Video", slug: "video", blurb: "GIFs, frames, formats & compression.", gradient: "from-rose-500 to-pink-600" },
   { icon: "image", title: "Image", slug: "image", blurb: "Formats, compression, cropping & resizing.", gradient: "from-purple-500 to-violet-600" },
-  { icon: "download", title: "Downloads", slug: "downloads", blurb: "Saving Instagram & Pinterest media responsibly.", gradient: "from-blue-500 to-indigo-600" },
   { icon: "link", title: "Creator", slug: "creator", blurb: "Link-in-bio pages & growing your audience.", gradient: "from-violet-500 to-fuchsia-600" },
   { icon: "box", title: "3D Models", slug: "3d-models", blurb: "GLB files, licences & using models in projects.", gradient: "from-indigo-500 to-violet-600" },
   { icon: "youtube", title: "YouTube & Shorts", slug: "youtube", blurb: "Cutting Shorts, AI cartoon videos & scheduling uploads.", gradient: "from-red-500 to-orange-600" },
@@ -864,51 +863,6 @@ export const articles: Article[] = [
         paragraphs: [
           "The Video to Frame tool on Video to Images extracts frames from MP4, WebM or MOV files at 10, 30 or 60 frames per second and saves them as JPG, PNG or WebP. The video is processed on your own device, so nothing is uploaded.",
           "Drop the file in, choose the rate and format, and download the frames you need.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "complete-instagram-downloader-guide",
-    title: "The Complete Instagram Downloader Guide (2026)",
-    excerpt:
-      "How Instagram media works, what you can and can't download, and how to save reels, photos and carousels responsibly for your own content.",
-    category: "Downloads",
-    readingTime: "10 min read",
-    author: "Gowtham",
-    published: "Jun 22, 2026",
-    updated: "Jul 2, 2026",
-    gradient: "from-pink-500 to-rose-600",
-    icon: "download",
-    image: "/images/screens/iloveconvert-1.jpg",
-    intro:
-      "Saving your own reels, backing up a client's carousel, or archiving content you created — there are plenty of legitimate reasons to download Instagram media. This guide covers how it works and how to do it responsibly.",
-    takeaways: [
-      "Instagram serves media as standard files behind its interface.",
-      "Downloaders fetch the original, watermark-free version of a post.",
-      "Reels, photos, carousels and profile pictures can all be saved.",
-      "Always respect copyright and only download content you may use.",
-    ],
-    content: [
-      {
-        heading: "How Instagram media works",
-        paragraphs: [
-          "Every reel, photo and carousel on Instagram is ultimately a standard video or image file hosted on Meta's servers and delivered to your browser or app. The platform wraps these files in its own interface, but the underlying media is retrievable when you have the post's link.",
-          "A downloader simply requests that original file and hands it to you directly, without the app's compression or on-screen watermarks.",
-        ],
-      },
-      {
-        heading: "What you can download",
-        paragraphs: [
-          "Modern tools handle the full range of public content: single-photo posts, multi-image carousels, reels, video posts and even high-resolution profile pictures. For carousels, a good downloader lets you grab every slide at once rather than one at a time.",
-          "The process is usually the same: copy the share link from the post's menu, paste it into the downloader, preview the media and save it in its original quality.",
-        ],
-      },
-      {
-        heading: "Downloading responsibly",
-        paragraphs: [
-          "Downloading content you created, own the rights to, or have permission to reuse is perfectly reasonable. Downloading someone else's work to republish as your own is not — it can breach copyright and Instagram's terms.",
-          "Treat downloaders as a convenience for legitimate backup and reuse, always credit creators, and never redistribute private or copyrighted material without consent.",
         ],
       },
     ],
@@ -1155,57 +1109,6 @@ export const articles: Article[] = [
         paragraphs: [
           "If a GIF is still too big after all that, the clip is probably too long for the format. Converting it to MP4 gives you the same looping picture at a fraction of the size.",
           "Video to GIF includes separate GIF Crop, GIF Resize and GIF Compressor tools, plus GIF to Video for exactly this case. All of them run in your browser.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "how-to-download-pinterest-videos-and-images",
-    title: "How to Download Pinterest Videos and Images",
-    excerpt:
-      "Save pins for offline reference the right way. Learn how pin links work, how to save videos and images, and what you may do with them.",
-    category: "Downloads",
-    readingTime: "6 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-red-500 to-rose-600",
-    icon: "download",
-    image: "/images/screens/iloveconvert-1.jpg",
-    intro:
-      "Pinterest is built for collecting ideas, but its boards only work while you are online and signed in. Saving a pin to your device is useful for mood boards, client references and offline planning — as long as you respect who made it.",
-    takeaways: [
-      "Every pin has a share link you can copy.",
-      "Video pins and image pins are saved with different tools.",
-      "The full pin URL is more reliable than a short link.",
-      "Saved pins are for reference, not for republishing.",
-    ],
-    content: [
-      {
-        heading: "How pin links work",
-        paragraphs: [
-          "Each pin lives at its own address. In the app or on the website, the share menu gives you a link you can copy. Pinterest often shortens these to a pin.it address, which redirects to the full pin URL.",
-          "Both normally work, but if a short link fails, open the pin in a browser and copy the full address from the address bar instead.",
-        ],
-      },
-      {
-        heading: "Saving a video or an image",
-        paragraphs: [
-          "The steps are the same for both: copy the pin's link, paste it into the downloader, check the preview to confirm it is the right pin, and save the file. The CodeLove Downloader has a Pinterest Video Downloader for video pins and a Pinterest Image Downloader for image pins.",
-          "If you are collecting several pins for one project, the multi-link mode lets you paste a list of links and fetch them together instead of one at a time.",
-        ],
-      },
-      {
-        heading: "What you can and cannot save",
-        paragraphs: [
-          "Downloaders work with public pins. Pins on secret boards and content that requires you to be signed in cannot be fetched, and that is by design.",
-        ],
-      },
-      {
-        heading: "Using saved pins responsibly",
-        paragraphs: [
-          "A pin usually belongs to the photographer, designer or creator who made it, not to the person who pinned it. Saving it for your own reference, a private mood board or a client conversation is a reasonable use.",
-          "Republishing it as your own, or using it commercially without permission, is not. When in doubt, follow the pin back to its source and ask.",
         ],
       },
     ],
@@ -1510,7 +1413,7 @@ export const resourceHub: ResourceCard[] = [
   {
     icon: "zap",
     title: "Free Tools",
-    blurb: "Every CodeLove product on its own fast, free subdomain — a media downloader, video and image tools, a link-in-bio builder and a 3D model library.",
+    blurb: "Every CodeLove product on its own fast, free subdomain — video, audio and image tools, a link-in-bio builder and a 3D model library.",
     href: "/products",
     cta: "Explore tools",
     gradient: "from-amber-500 to-orange-600",
@@ -1717,7 +1620,6 @@ export const footerColumns = [
   {
     title: "Products",
     links: [
-      { label: "Insta Downloader", href: "/products/downloader" },
       { label: "Link in Bio", href: "/products/linkinbio" },
       { label: "3D Models", href: "/products/models" },
       { label: "Video to GIF", href: "/products/videotogif" },
@@ -1745,7 +1647,6 @@ export const footerColumns = [
     links: [
       { label: "Video Guides", href: "/learn/video" },
       { label: "Image Guides", href: "/learn/image" },
-      { label: "Download Guides", href: "/learn/downloads" },
       { label: "Creator Guides", href: "/learn/creator" },
       { label: "3D Model Guides", href: "/learn/3d-models" },
       { label: "YouTube & Shorts Guides", href: "/learn/youtube" },
@@ -1810,45 +1711,6 @@ export const blogs: Article[] = [
         paragraphs: [
           "We did not make these models. They are the work of their original authors, published under open licences that allow anyone to use them, including in commercial projects. Some ask for a credit, and each model page tells you exactly which licence applies.",
           "You will find the library at models.codelove.in, or through the Products page here on CodeLove."
-        ]
-      }
-    ]
-  },
-  {
-    slug: "downloader-instagram-and-pinterest",
-    title: "The Downloader: Focused on Instagram and Pinterest",
-    excerpt: "What the CodeLove Downloader supports today, how the single and multi-link modes work, and how to use it responsibly.",
-    category: "Updates",
-    readingTime: "3 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-blue-500 to-indigo-600",
-    icon: "download",
-    featured: false,
-    image: "/images/screens/iloveconvert-1.jpg",
-    intro: "The CodeLove Downloader now concentrates on two platforms: Instagram and Pinterest. Here is what it does today.",
-    takeaways: ["Instagram videos and Reels", "Pinterest videos and images", "Single and multi-link modes", "Public content only"],
-    content: [
-      {
-        heading: "What is supported",
-        image: "/images/screens/iloveconvert-1.jpg",
-        paragraphs: [
-          "There are three downloaders: one for Instagram videos and Reels, one for Pinterest videos and one for Pinterest images. Each works the same way — paste a link, check the preview, and save the file.",
-          "You do not need an account, and the Downloader never asks for your Instagram or Pinterest password."
-        ]
-      },
-      {
-        heading: "One link or several",
-        paragraphs: [
-          "Every downloader has a multi-link mode. Instead of fetching posts one at a time, you can paste several links and fetch them together, which is useful when you are collecting your own posts or gathering references for a project."
-        ]
-      },
-      {
-        heading: "Public content, used responsibly",
-        paragraphs: [
-          "The Downloader only works with publicly available posts. Private accounts and restricted content cannot be fetched, and that is deliberate.",
-          "Everything you save still belongs to the person who made it. Saving your own posts, or media you have permission to reuse, is what the tool is for. Republishing someone else's work without asking is not."
         ]
       }
     ]
@@ -2049,48 +1911,6 @@ export const blogs: Article[] = [
         paragraphs: [
           "For users, this means instant results and complete peace of mind knowing their data is secure. For us, it means our server costs remain incredibly low because we are not paying for compute power to process your files.",
           "This local-first approach is the guiding philosophy behind every new tool we build at CodeLove."
-        ]
-      }
-    ]
-  },
-  {
-    slug: "designing-for-creators",
-    title: "Designing Tools for the Creator Economy",
-    excerpt: "The UI and UX principles behind our Link in Bio and Social Downloader tools.",
-    category: "Design",
-    readingTime: "5 min read",
-    author: "Gowtham",
-    published: "Jun 15, 2026",
-    updated: "Jun 16, 2026",
-    gradient: "from-fuchsia-500 to-rose-600",
-    icon: "palette",
-    featured: false,
-    image: "/images/screens/linkinbio-1.jpg",
-    intro: "Creators are busy. They need tools that get out of the way and just work. Here is how we designed our creator suite.",
-    takeaways: ["Mobile first design", "Minimal friction", "Bold but clean aesthetics", "Speed as a feature"],
-    content: [
-      {
-        heading: "Speed is the ultimate feature",
-        image: "/images/screens/linkinbio-1.jpg",
-        paragraphs: [
-          "When a creator needs to download a reel for a reaction video, or update their bio link to point to a new sponsor, they want it done in seconds. Every extra click is a point of friction.",
-          "We designed our tools to require the absolute minimum number of interactions. Paste a link, hit enter, get your file. No accounts required, no popups, no hidden menus."
-        ]
-      },
-      {
-        heading: "Aesthetics that inspire trust",
-        image: "/images/screens/iloveconvert-1.jpg",
-        paragraphs: [
-          "Many free online tools look like spam sites from 2010. They are covered in flashing banner ads and fake download buttons. We took the opposite approach.",
-          "We use a dark, premium aesthetic with smooth gradients and high-quality typography. By making our free tools look like expensive enterprise software, we build immediate trust with our users."
-        ]
-      },
-      {
-        heading: "Mobile-first by necessity",
-        image: "/images/screens/linkinbio-1.jpg",
-        paragraphs: [
-          "Over 80% of the traffic to our Link in Bio and Downloader tools comes from mobile devices. If a UI element is difficult to tap on an iPhone, the design has failed.",
-          "We rigorously test every interface on actual mobile hardware to ensure touch targets are large, animations are smooth, and the layout feels native."
         ]
       }
     ]
