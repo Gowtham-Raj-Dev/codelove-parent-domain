@@ -458,12 +458,12 @@ export const products: Product[] = [
     url: "https://audiotranslator.codelove.in",
     tagline: "Tamil audio & video to English text and voice",
     description:
-      "Translate Tamil, Hindi, Telugu, Malayalam and other speech into English line by line, side by side with the original. Download English subtitles, an English voice, or the whole video dubbed in English — free, in your browser.",
+      "Translate Tamil, Hindi, Telugu, Malayalam and other speech into English line by line, side by side with the original. For videos, the sound is taken out and translated. Download English subtitles or English audio that stays in sync — free, in your browser.",
     features: [
       "Original and English side by side, with times",
       "English subtitles (SRT/VTT) for YouTube",
-      "Free English voice made on your device",
-      "Download your video dubbed in English",
+      "Free English audio made on your device",
+      "Video sound to English audio, in sync",
     ],
     gradient: "from-green-600 to-emerald-600",
     accent: "#16a34a",
@@ -472,7 +472,7 @@ export const products: Product[] = [
     logo: "/logos/audiotranslator.svg",
     ...shots("audiotranslator", [
       "Drop Tamil audio or video and translate it into English",
-      "Tamil and English side by side, plus a free English voice",
+      "Tamil and English side by side, plus free English audio in sync",
       "Gemini with your own free key, or a free engine on your device",
     ]),
     cardImage: "/images/screens/audiotranslator-1.jpg",
@@ -804,13 +804,13 @@ export const productDetails: Record<string, ProductDetail> = {
   },
   audiotranslator: {
     overview:
-      "Audio Translator turns Tamil and other speech into English. Upload a voice note, speech, song or video and see every line in English next to the original words, with the time it was said. The Gemini engine uses your own free Google key for natural, meaning-first translation (into English or 17 other languages); a free on-device Whisper engine gives rough English without a key. Then make an English voice with Kokoro, an open voice model that runs in your browser, download English subtitles, or download the same video dubbed in English with the original sound kept quietly underneath.",
-    highlights: ["Tamil to English", "English subtitles", "Free English voice", "Video dubbing"],
+      "Audio Translator turns Tamil and other speech into English. Upload a voice note, speech, song or video and see every line in English next to the original words, with the time it was said. The Gemini engine uses your own free Google key for natural, meaning-first translation (into English or 17 other languages); a free on-device Whisper engine gives rough English without a key. For a video, only its sound is used. Then make English audio with Kokoro, an open voice model that runs in your browser: in sync mode every English line starts when the original did and is fitted into the same time, so the MP3 lines up with the video. English subtitles download too.",
+    highlights: ["Tamil to English", "English subtitles", "Free English audio", "Video sound in sync"],
     steps: [
       { icon: "cloud", title: "Upload", text: "Drop Tamil (or any) audio or video, or record your voice." },
       { icon: "globe", title: "Translate", text: "Every line is translated into English with its time, side by side with the original." },
-      { icon: "play", title: "Make a voice", text: "Pick one of nine natural English voices; it's made on your device, free." },
-      { icon: "download", title: "Download", text: "English SRT subtitles, text, Word, MP3 voice, or the video dubbed in English." },
+      { icon: "play", title: "Make English audio", text: "Pick one of nine natural English voices; each line is fitted to its original time, made on your device, free." },
+      { icon: "download", title: "Download", text: "English SRT subtitles, text, Word, or the English audio as MP3." },
     ],
     faqs: [
       { q: "Is Tamil to English translation free?", a: "Yes. Translation uses your own free Google Gemini key and the English voice is made on your device, so there is nothing to pay." },
