@@ -13,6 +13,8 @@ const networkSites = [
   { label: "Webly: website tools — analytics, SEO audit & site checks", href: "https://webly.codelove.in" },
   { label: "Minisites: free small website builder", href: "https://minisites.codelove.in" },
   { label: "Noise Remover: free AI noise remover", href: "https://noiseremover.codelove.in" },
+  { label: "Audio to Text: audio & video to text with timestamps", href: "https://audiototext.codelove.in" },
+  { label: "Audio Translator: Tamil audio to English text & voice", href: "https://audiotranslator.codelove.in" },
   { label: "Free 3D browser games", href: "https://games.codelove.in" },
   { label: "Link in bio page builder", href: "https://linkinbio.codelove.in" },
   { label: "Video to GIF converter", href: "https://videotogif.codelove.in" },

@@ -46,6 +46,8 @@ const NETWORK_URLS = [
   "https://toolkit.codelove.in",
   "https://minisites.codelove.in",
   "https://noiseremover.codelove.in",
+  "https://audiototext.codelove.in",
+  "https://audiotranslator.codelove.in",
   "https://apps.codelove.in",
 ];
 // Default social preview image (public/og.png, 1200x630). Pages without their own image fall back to it.
@@ -166,6 +168,8 @@ const SITE_NAV = [
   { name: "Webly Analytics & SEO", description: "Inspect Search Console, Analytics, AdSense, and 30+ SEO checks in one dashboard.", url: "https://webly.codelove.in" },
   { name: "Minisites — Small Website Builder", description: "Build a free small website with story, gallery, products, reviews and socials at minisites.codelove.in/yourname.", url: "https://minisites.codelove.in" },
   { name: "Noise Remover — Free AI Noise Remover & Audio Tools", description: "Remove background noise, hum and hiss from voice and video with AI in the browser, plus a voice enhancer, audio cutter, splitter, joiner and converter. Nothing is uploaded.", url: "https://noiseremover.codelove.in" },
+  { name: "Audio to Text — Free Audio & Video to Text with Timestamps", description: "Turn audio and video into text with the time of every line, in Tamil, Tanglish, English, Hindi and 20+ languages. SRT subtitles, Word and TXT downloads. Free, in the browser.", url: "https://audiototext.codelove.in" },
+  { name: "Audio Translator — Tamil Audio & Video to English", description: "Translate Tamil and other speech into English text line by line, English subtitles, a free English voice and the video dubbed in English. Free, in the browser.", url: "https://audiotranslator.codelove.in" },
   { name: "Toolkit – Free Online Tools", description: "54 browser-local file, PDF, image, and utility converters with zero uploads.", url: "https://toolkit.codelove.in" },
   { name: "Free AI Video Maker", description: "Type a script, get a talking cartoon or text video with AI voices — free, no watermark.", url: "https://videomaker.codelove.in" },
   { name: "Video Cut — Shorts Cutter", description: "Split and crop videos into 9:16 YouTube Shorts & Reels.", url: "https://videocut.codelove.in" },

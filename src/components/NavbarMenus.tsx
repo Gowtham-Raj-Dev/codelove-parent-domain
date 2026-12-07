@@ -22,7 +22,7 @@ const APP_GROUPS: AppGroup[] = [
     title: "Video & Audio",
     hint: "Edit, make, convert",
     icon: "film",
-    slugs: ["videocut", "videomaker", "noiseremover", "videotogif", "videotoimages", "satisfying-video-maker"],
+    slugs: ["videocut", "videomaker", "noiseremover", "audiototext", "audiotranslator", "videotogif", "videotoimages", "satisfying-video-maker"],
   },
   {
     title: "Creator & Web",
@@ -39,10 +39,10 @@ const APP_GROUPS: AppGroup[] = [
 ];
 
 /** The newest product, shown in the strip at the bottom of the Studio Apps menu. */
-const FEATURED_SLUG = "noiseremover";
+const FEATURED_SLUG = "audiotranslator";
 
 /** Only the latest launches get a "New" badge in the menu, so the badge still means something. */
-const RECENT_SLUGS = new Set(["noiseremover", "minisites"]);
+const RECENT_SLUGS = new Set(["audiototext", "audiotranslator", "noiseremover"]);
 
 /** Both menus use the same black panel in light and dark themes. */
 const PANEL =
