@@ -6,4 +6,4 @@
 export const ADSENSE_CLIENT: string = "ca-pub-1282068947061740";
 
 /** Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX". */
-export const GA_MEASUREMENT_ID: string = "G-65L0LB1CJT";
+export const GA_MEASUREMENT_ID: string = "G-3S72WTF0NV";
