@@ -430,10 +430,10 @@ export const products: Product[] = [
     url: "https://audiototext.codelove.in",
     tagline: "Free audio & video to text with timestamps",
     description:
-      "Turn voice notes, songs, meetings and videos into text with the time of every line — in Tamil, Tanglish, English, Hindi and 20+ languages. Edit it, then download TXT, SRT subtitles or Word. Free and private, in your browser.",
+      "Turn voice notes, songs, meetings and videos into text with the time of every line — in English, Hindi, Spanish, Tamil and 16 more languages. Edit it, then download TXT, SRT subtitles or Word. Free and private, in your browser.",
     features: [
       "Time for every line, click to jump",
-      "Tamil script done right + one-click Tanglish",
+      "20 languages, each in its own script",
       "Video to text & extract MP3 from video",
       "TXT, SRT, VTT & Word downloads",
     ],
@@ -443,7 +443,7 @@ export const products: Product[] = [
     category: "Audio",
     logo: "/logos/audiototext.svg",
     ...shots("audiototext", [
-      "Drop audio or video and pick the language — Tamil, Tanglish, English and more",
+      "Drop audio or video and pick the language, or let it detect it",
       "Every line with its time: click to listen, edit, then download SRT or Word",
       "Free engine on your device, or Gemini with your own free key",
     ]),
@@ -456,9 +456,9 @@ export const products: Product[] = [
     icon: "globe",
     domain: "audiotranslator.codelove.in",
     url: "https://audiotranslator.codelove.in",
-    tagline: "Tamil audio & video to English text and voice",
+    tagline: "Any audio & video to English text and voice",
     description:
-      "Translate Tamil, Hindi, Telugu, Malayalam and other speech into English line by line, side by side with the original. For videos, the sound is taken out and translated. Download English subtitles or English audio that stays in sync — free, in your browser.",
+      "Translate speech in Hindi, Spanish, Arabic, Tamil and 16 more languages into English line by line, side by side with the original. For videos, the sound is taken out and translated. Download English subtitles or English audio that stays in sync — free, in your browser.",
     features: [
       "Original and English side by side, with times",
       "English subtitles (SRT/VTT) for YouTube",
@@ -471,8 +471,8 @@ export const products: Product[] = [
     category: "Audio",
     logo: "/logos/audiotranslator.svg",
     ...shots("audiotranslator", [
-      "Drop Tamil audio or video and translate it into English",
-      "Tamil and English side by side, plus free English audio in sync",
+      "Drop audio or video in any language and translate it into English",
+      "Original and English side by side, plus free English audio in sync",
       "Gemini with your own free key, or a free engine on your device",
     ]),
     cardImage: "/images/screens/audiotranslator-1.jpg",
@@ -788,11 +788,11 @@ export const productDetails: Record<string, ProductDetail> = {
   },
   audiototext: {
     overview:
-      "Audio to Text writes down what was said in any audio or video file, with the time of every line. Pick Tamil, Tanglish, English, Hindi or 20+ other languages. The free engine runs OpenAI's open Whisper model on your own device; the Gemini engine uses your own free Google key for the best accuracy on Tamil and mixed speech, with speaker labels. Click any line to hear it again, fix words in place, convert Tamil to Tanglish in one click, and download TXT, SRT or VTT subtitles, Word or JSON. Video files work too: the sound is pulled out automatically, and you can download it as MP3.",
-    highlights: ["Time for every line", "Tamil & Tanglish", "Video to text", "Nothing uploaded to us"],
+      "Audio to Text writes down what was said in any audio or video file, with the time of every line. Pick English, Hindi, Spanish, Tamil or 16 other languages, or let it detect the language. The free engine runs OpenAI's open Whisper model on your own device; the Gemini engine uses your own free Google key for the best accuracy on mixed speech, with speaker labels. Click any line to hear it again, fix words in place, convert Tamil to Tanglish in one click, and download TXT, SRT or VTT subtitles, Word or JSON. Video files work too: the sound is pulled out automatically, and you can download it as MP3.",
+    highlights: ["Time for every line", "20 languages", "Video to text", "Nothing uploaded to us"],
     steps: [
       { icon: "cloud", title: "Upload or record", text: "Drop any audio or video file (MP3, WAV, M4A, OPUS, MP4, MOV, MKV, WebM) or record your voice right on the page." },
-      { icon: "globe", title: "Pick the language", text: "Tamil, Tanglish, English, Hindi and 15+ more, or auto detect. Free engine or Gemini." },
+      { icon: "globe", title: "Pick the language", text: "English, Hindi, Spanish, Tamil and 16 more, or auto detect. Free engine or Gemini." },
       { icon: "clock", title: "Read with times", text: "Every line shows the second it was said. Click to listen, search, and edit any word." },
       { icon: "download", title: "Download", text: "TXT, SRT and VTT subtitles, Word or JSON — and the MP3 of a video." },
     ],
@@ -804,17 +804,17 @@ export const productDetails: Record<string, ProductDetail> = {
   },
   audiotranslator: {
     overview:
-      "Audio Translator turns Tamil and other speech into English. Upload a voice note, speech, song or video and see every line in English next to the original words, with the time it was said. The Gemini engine uses your own free Google key for natural, meaning-first translation (into English or 17 other languages); a free on-device Whisper engine gives rough English without a key. For a video, only its sound is used. Then make English audio with Kokoro, an open voice model that runs in your browser: in sync mode every English line starts when the original did and is fitted into the same time, so the MP3 lines up with the video. English subtitles download too.",
-    highlights: ["Tamil to English", "English subtitles", "Free English audio", "Video sound in sync"],
+      "Audio Translator turns speech in 20 languages into English. Upload a voice note, speech, song or video and see every line in English next to the original words, with the time it was said. The Gemini engine uses your own free Google key for natural, meaning-first translation (into English or 17 other languages); a free on-device Whisper engine gives rough English without a key. For a video, only its sound is used. Then make English audio with Kokoro, an open voice model that runs in your browser: in sync mode every English line starts when the original did and is fitted into the same time, so the MP3 lines up with the video. English subtitles download too.",
+    highlights: ["20 languages to English", "English subtitles", "Free English audio", "Video sound in sync"],
     steps: [
-      { icon: "cloud", title: "Upload", text: "Drop Tamil (or any) audio or video, or record your voice." },
+      { icon: "cloud", title: "Upload", text: "Drop audio or video in any of 20 languages, or record your voice." },
       { icon: "globe", title: "Translate", text: "Every line is translated into English with its time, side by side with the original." },
       { icon: "play", title: "Make English audio", text: "Pick one of nine natural English voices; each line is fitted to its original time, made on your device, free." },
       { icon: "download", title: "Download", text: "English SRT subtitles, text, Word, or the English audio as MP3." },
     ],
     faqs: [
-      { q: "Is Tamil to English translation free?", a: "Yes. Translation uses your own free Google Gemini key and the English voice is made on your device, so there is nothing to pay." },
-      { q: "Can I get English subtitles for a Tamil video?", a: "Yes. Translate the video, then download Subtitles (.srt) and upload them in YouTube Studio or your editor." },
+      { q: "Is the translation free?", a: "Yes. Translation uses your own free Google Gemini key and the English voice is made on your device, so there is nothing to pay." },
+      { q: "Can I get English subtitles for a video in another language?", a: "Yes. Translate the video, then download Subtitles (.srt) and upload them in YouTube Studio or your editor." },
       { q: "Does it copy the speaker's voice?", a: "No. You choose from nine natural English voices; there is no voice cloning." },
     ],
   },
