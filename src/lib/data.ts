@@ -93,10 +93,10 @@ export const products: Product[] = [
   },
   {
     slug: "iloveconvert",
-    name: "ILoveConvert",
+    name: "CodeLove Toolkit",
     icon: "sliders",
-    domain: "iloveconvert.codelove.in",
-    url: "https://iloveconvert.codelove.in",
+    domain: "toolkit.codelove.in",
+    url: "https://toolkit.codelove.in",
     tagline: "54 free browser-local utilities & converters",
     description:
       "Convert, compress, resize, crop, erase backgrounds with precision brush refinement, and manage PDF or SVG files right inside your browser with zero uploads.",
@@ -117,7 +117,7 @@ export const products: Product[] = [
       "Drop files locally with instant auto-detection, batch export & zero uploads",
     ]),
     cardImage: "/images/screens/iloveconvert-1.jpg",
-    cta: "Open ILoveConvert",
+    cta: "Open CodeLove Toolkit",
   },
   {
     slug: "linkinbio",
@@ -506,7 +506,7 @@ export const productDetails: Record<string, ProductDetail> = {
   },
   iloveconvert: {
     overview:
-      "ILoveConvert puts 54 browser-local file, image, PDF, audio, and vector conversion tools inside one distraction-free split studio. Upload one image or a batch, inspect live side-by-side results with precision manual brush and clear controls where relevant, and download clean files without uploading anything to a server.",
+      "CodeLove Toolkit puts 54 browser-local file, image, PDF, audio, and vector conversion tools inside one distraction-free split studio. Upload one image or a batch, inspect live side-by-side results with precision manual brush and clear controls where relevant, and download clean files without uploading anything to a server.",
     highlights: ["54 local utilities", "Split studio preview", "Batch ZIP downloads", "Zero file uploads"],
     steps: [
       { icon: "search", title: "Pick a converter tool", text: "Select any utility across image conversion, compression, background editing, PDF, SVG, or media extraction." },
@@ -515,7 +515,7 @@ export const productDetails: Record<string, ProductDetail> = {
       { icon: "download", title: "Export ready files", text: "Download individual results or grab a single ZIP archive for multi-file batches." },
     ],
     faqs: [
-      { q: "Are files uploaded to external servers on ILoveConvert?", a: "No. All 54 conversion and editing workflows execute in memory inside your own browser using WebAssembly, HTML5 Canvas, and Web APIs." },
+      { q: "Are files uploaded to external servers on CodeLove Toolkit?", a: "No. All 54 conversion and editing workflows execute in memory inside your own browser using WebAssembly, HTML5 Canvas, and Web APIs." },
       { q: "Can I process multiple images at once?", a: "Yes. Most image utilities support multi-file uploads and package all processed outputs into a single ZIP download." },
       { q: "Are exports watermarked or paywalled?", a: "No. Every converter works without limits, sign-ups, or watermarks." },
     ],

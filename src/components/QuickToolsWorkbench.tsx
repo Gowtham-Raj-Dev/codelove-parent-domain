@@ -45,8 +45,8 @@ type ToolMeta = {
 const SUBDOMAINS: Record<string, SubdomainLink> = {
   iloveconvert: {
     name: "iLoveConvert",
-    host: "iloveconvert.codelove.in",
-    href: "https://iloveconvert.codelove.in",
+    host: "toolkit.codelove.in",
+    href: "https://toolkit.codelove.in",
     detailHref: "/products/iloveconvert",
     desc: "Batch PDF, Office, image, audio & archive conversions",
     icon: "layers",

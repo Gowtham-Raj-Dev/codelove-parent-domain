@@ -17,7 +17,7 @@
 - [CodeLove Apps](https://apps.codelove.in): Free Android games & creator utility APKs including Kingdom Clash, Turbo Karts, VideoCut, and JavaPlay.
 - [Satisfying Video Maker](https://satisfying-video-maker.codelove.in): Interactive 60 FPS browser physics & ASMR video simulation studio.
 - [Webly](https://webly.codelove.in): Technical SEO audit, Search Console, Analytics, and AdSense site-health inspector.
-- [ILoveConvert](https://iloveconvert.codelove.in): 54+ browser-local image, PDF, audio, and file conversion utilities with zero server uploads.
+- [CodeLove Toolkit](https://toolkit.codelove.in): 54+ browser-local image, PDF, audio, and file conversion utilities with zero server uploads.
 - [Video Maker](https://videomaker.codelove.in): Free AI video maker — type a script, get a talking cartoon or text-only video with AI voices, lip sync, subtitles and music (Tamil, Hindi, Telugu, English), no watermark.
 - [Video Cut](https://videocut.codelove.in): Free in-browser video shorts cutter and splitter (9:16 Shorts/Reels, equal parts, ZIP export).
 - [Free 3D Models](https://models.codelove.in): 6,900+ free GLB/glTF 3D models with live in-browser viewer and texture recoloring.

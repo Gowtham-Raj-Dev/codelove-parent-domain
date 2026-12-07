@@ -72,7 +72,8 @@ const SITE_LABELS: Record<string, string> = {
   "webly.codelove.in": "Webly",
   "satisfying-video-maker.codelove.in": "Satisfying Video Maker",
   "voltarc.codelove.in": "VOLTARC",
-  "iloveconvert.codelove.in": "ILoveConvert",
+  "toolkit.codelove.in": "Toolkit – Free Online Tools",
+  "iloveconvert.codelove.in": "Toolkit – Free Online Tools", // old name; Toolkit posts still use this key
 };
 
 function siteLabel(host: string): string {

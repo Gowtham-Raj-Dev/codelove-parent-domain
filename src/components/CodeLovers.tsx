@@ -33,7 +33,7 @@ export const codeLoversFaqs: { q: string; a: string }[] = [
 const featuredPaths = [
   { label: "Built-in Image Compressor & Converter", href: "/tools" },
   { label: "Video Cut — Shorts & Clip Splitter", href: "/products/videocut" },
-  { label: "ILoveConvert — 54 Browser Utilities", href: "/products/iloveconvert" },
+  { label: "CodeLove Toolkit — 54 Browser Utilities", href: "/products/iloveconvert" },
   { label: "Free AI Video Maker", href: "/products/videomaker" },
   { label: "Webly — Technical SEO & Analytics Audit", href: "/products/webly" },
   { label: "Browser Media Engineering Guide", href: "/learn/guide/how-browser-media-tools-work-wasm-webcodecs" },
