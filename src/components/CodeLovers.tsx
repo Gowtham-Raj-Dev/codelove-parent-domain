@@ -36,8 +36,8 @@ const featuredPaths = [
   { label: "CodeLove Toolkit — 54 Browser Utilities", href: "/products/iloveconvert" },
   { label: "Free AI Video Maker", href: "/products/videomaker" },
   { label: "Webly — Technical SEO & Analytics Audit", href: "/products/webly" },
-  { label: "Browser Media Engineering Guide", href: "/learn/guide/how-browser-media-tools-work-wasm-webcodecs" },
-  { label: "Technical SEO & Core Web Vitals Checklist", href: "/learn/guide/technical-seo-and-core-web-vitals-checklist" },
+  { label: "How Video Compression Works", href: "/learn/guide/how-video-compression-works" },
+  { label: "Check Website SEO & Traffic Free", href: "/learn/guide/how-to-check-website-seo-and-traffic-free" },
 ];
 
 export default function CodeLovers() {
