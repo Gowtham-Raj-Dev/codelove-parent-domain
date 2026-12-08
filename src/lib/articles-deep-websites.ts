@@ -6,7 +6,7 @@ import type { Article } from "./data";
  *  - MiniSites, minisites.codelove.in → minisites-codelove/src/lib/site-images.ts (20 photos, 100 KB, JPG/WebP),
  *    src/lib/themes.ts (48 templates, 10 categories), src/lib/blocks.ts (blocks + starter pages),
  *    src/components/site/site-view.tsx (WhatsApp / enquiry / map), src/app/dashboard/* (menu, SEO settings),
- *    src/app/u/[username]/page.tsx (public pages are noindex)
+ *    src/app/u/[username]/page.tsx + src/lib/public-sites.ts (sites with 150+ characters of own text are indexable)
  *  - Webly, webly.codelove.in → webly-codelove/site/api.js (read-only Google scopes, GA4 + GSC calls),
  *    site/sections.js (dashboard tabs), site/tools.js (9 tools, audit checks, PageSpeed, uptime)
  *  - CodeLove Toolkit, toolkit.codelove.in → i-love-convert/src/data/tools.js (54 tools),
@@ -105,7 +105,7 @@ export const websiteGuides: Article[] = [
           "4. Add photos. Each account can keep up to 20 photos, and each must be a JPG or WebP under 100 KB. PNG files are not accepted. If a photo is too big, the upload box links to the free compressor and resizer in CodeLove Toolkit. The 100 KB limit is deliberate: it keeps pages fast on mobile data.",
           "5. Fill in the contact parts. In the WhatsApp field you can type your number like +91 98765 43210 and it becomes a wa.me chat link. The Enquiry form does not store messages on a server: when a visitor presses send, it opens WhatsApp (or their email app) with their name, phone and message already written, addressed to you. The Map block shows a Google map with a Directions button and your opening hours.",
           "6. In Settings, fill in the Website Title Tag and Meta Description, then use Action Links and Social Bar for your other profiles. The Overview page shows simple view and click counts.",
-          "One honest note on search. MiniSites pages are made to be shared: in your Google Business Profile website field, your Instagram and WhatsApp Business profiles, and on a printed QR code. At the moment each public site page carries a noindex tag, so it will not rank in Google on its own, and MiniSites does not connect custom domains. If ranking your own site in Google is a main goal, plan for a site on your own domain later. Your Google Business Profile still does the local search work in the meantime.",
+          "One honest note on search. MiniSites pages are made to be shared: in your Google Business Profile website field, your Instagram and WhatsApp Business profiles, and on a printed QR code. A site can also appear in Google once it has enough of your own words: at least about 150 characters of your own text, not the template sample text. It is added to the MiniSites sitemap at the next daily rebuild, and you can switch this off with Hide from Google search in Settings. MiniSites does not connect custom domains, so if ranking a site on your own domain is a main goal, plan for that later. Your Google Business Profile still does most of the local search work.",
         ],
       },
       {
