@@ -173,7 +173,7 @@ const SITE_NAV = [
   { name: "Toolkit – Free Online Tools", description: "54 browser-local file, PDF, image, and utility converters with zero uploads.", url: "https://toolkit.codelove.in" },
   { name: "Free AI Video Maker", description: "Type a script, get a talking cartoon or text video with AI voices — free, no watermark.", url: "https://videomaker.codelove.in" },
   { name: "Video Cut — Shorts Cutter", description: "Split and crop videos into 9:16 YouTube Shorts & Reels.", url: "https://videocut.codelove.in" },
-  { name: "Free 3D Models (GLB)", description: "6,900+ free GLB/glTF 3D models with live viewer.", url: "https://models.codelove.in" },
+  { name: "Free 3D Models (GLB)", description: "8,500+ free GLB/glTF 3D models with live viewer.", url: "https://models.codelove.in" },
   { name: "Free 3D Browser Games", description: "14+ free 3D games ready to play in your browser.", url: "https://games.codelove.in" },
   { name: "Learning Center", description: "Step-by-step tutorials and guides across video, 3D, and web.", url: `${SITE}/learn` },
   { name: "CodeLove Blog", description: "Articles, product deep-dives, and developer guides.", url: `${SITE}/blog` },

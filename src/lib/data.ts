@@ -2,6 +2,14 @@ import type { IconName } from "@/components/Icon";
 import { newArticles, newBlogs } from "./articles-new";
 import { deepGuides } from "./articles-deep";
 import { videoGuides } from "./articles-deep-video";
+import { imageCreatorGuides } from "./articles-deep-image-creator";
+import { youtubeGuidesA } from "./articles-deep-youtube-a";
+import { youtubeGuidesB } from "./articles-deep-youtube-b";
+import { gameGuides } from "./articles-deep-games";
+import { audioGuides } from "./articles-deep-audio";
+import { websiteGuides } from "./articles-deep-websites";
+import { launchBlogs } from "./blogs-launch";
+import { deepBlogs } from "./blogs-deep";
 
 /* ------------------------------------------------------------------ */
 /*  Products                                                           */
@@ -152,7 +160,7 @@ export const products: Product[] = [
     description:
       "Browse and download thousands of free 3D models in GLB format — characters, vehicles, buildings, props and animations — with a live in-browser viewer.",
     features: [
-      "6,700+ free GLB models",
+      "8,500+ free GLB models",
       "Characters, vehicles, buildings & props",
       "Live in-browser 3D viewer",
       "Model packs & animations",
@@ -162,7 +170,7 @@ export const products: Product[] = [
     status: "Live",
     category: "3D",
     logo: "/logos/models.svg",
-    ...shots("models", ["6,700+ free 3D models with a live preview on the home page", "Browse by category — here, free vehicle models", "The full catalogue: filter by category and download GLB files"]),
+    ...shots("models", ["8,500+ free 3D models with a live preview on the home page", "Browse by category — here, free vehicle models", "The full catalogue: filter by category and download GLB files"]),
     cardImage: "/images/screens/models-1.jpg",
   },
   {
@@ -594,7 +602,7 @@ export const productDetails: Record<string, ProductDetail> = {
   models: {
     overview:
       "3D Models is a free library of thousands of ready-to-use 3D assets in GLB format. Browse characters, vehicles, buildings, props and animations by category, collection or pack, inspect any model from every angle in the live in-browser viewer, and download it for your game, web or AR project. Every model page shows its licence, so you always know how you can use it.",
-    highlights: ["6,700+ models", "GLB format", "Live 3D viewer", "Licence on every model"],
+    highlights: ["8,500+ models", "GLB format", "Live 3D viewer", "Licence on every model"],
     steps: [
       { icon: "search", title: "Browse the library", text: "Explore by category, collection or pack, or search for the exact asset you need." },
       { icon: "box", title: "Preview in 3D", text: "Open any model in the live viewer and rotate, zoom and inspect it right in your browser." },
@@ -864,6 +872,8 @@ export const categories: Category[] = [
   { icon: "box", title: "3D Models", slug: "3d-models", blurb: "GLB files, licences & using models in projects.", gradient: "from-indigo-500 to-violet-600" },
   { icon: "youtube", title: "YouTube & Shorts", slug: "youtube", blurb: "Cutting Shorts, AI cartoon videos & scheduling uploads.", gradient: "from-red-500 to-orange-600" },
   { icon: "play", title: "Games", slug: "games", blurb: "Free 3D browser games & classic Java phone games.", gradient: "from-amber-500 to-emerald-600" },
+  { icon: "sliders", title: "Audio", slug: "audio", blurb: "Speech to text, translation, subtitles & noise removal.", gradient: "from-blue-600 to-emerald-600" },
+  { icon: "layout", title: "Websites", slug: "websites", blurb: "Small business sites, SEO checks & traffic basics.", gradient: "from-teal-500 to-indigo-600" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -894,208 +904,13 @@ export type Article = {
 export const articles: Article[] = [
   ...deepGuides,
   ...videoGuides,
+  ...imageCreatorGuides,
+  ...youtubeGuidesA,
+  ...youtubeGuidesB,
+  ...gameGuides,
+  ...audioGuides,
+  ...websiteGuides,
   ...newArticles,
-  {
-    slug: "how-link-in-bio-pages-boost-your-presence",
-    title: "How Link in Bio Pages Boost Your Online Presence",
-    excerpt:
-      "One link, every destination. Learn how bio pages centralise your audience, improve conversions and give you analytics social platforms hide.",
-    category: "Creator",
-    readingTime: "7 min read",
-    author: "Gowtham",
-    published: "Jun 3, 2026",
-    updated: "Jun 23, 2026",
-    gradient: "from-violet-500 to-fuchsia-600",
-    icon: "link",
-    image: "/images/linkinbio_boost.png",
-    intro:
-      "Social platforms give you just one clickable link, but you have a shop, a newsletter, a latest video and five socials to promote. A link-in-bio page solves that constraint elegantly — and does more than you might think.",
-    takeaways: [
-      "A bio page turns one allowed link into unlimited destinations.",
-      "It creates a consistent, branded hub across every platform.",
-      "Built-in analytics reveal what your audience actually taps.",
-      "Updating one page beats editing links on every profile.",
-    ],
-    content: [
-      {
-        heading: "Solving the one-link problem",
-        paragraphs: [
-          "Instagram, TikTok and most social apps allow a single link in your profile. If you're a creator or business, that's a real bottleneck — you constantly have to choose which destination matters most this week. A link-in-bio page removes the choice by putting all your important links on one clean, shareable page.",
-          "Visitors land on a mini-site with buttons for your shop, latest content, booking form and socials, and pick what they want.",
-        ],
-      },
-      {
-        heading: "A branded hub that builds trust",
-        paragraphs: [
-          "Beyond convenience, a well-designed bio page reinforces your brand. Consistent colours, a profile image and a clear layout make you look established and trustworthy the moment someone taps through. You control the experience instead of dumping people onto a bare link.",
-          "Because it's one page, updating your priorities is instant — swap the top button when you launch something new, and every platform's link is updated at once.",
-        ],
-      },
-      {
-        heading: "The analytics advantage",
-        paragraphs: [
-          "Social platforms hide most of what happens after someone leaves their app. A bio page gives that visibility back: which links get the most taps, when your audience is active, and what content actually converts.",
-          "That data lets you double down on what works and quietly retire what doesn't — turning your bio link from a static list into a growth tool.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "jpg-vs-png-vs-webp",
-    title: "JPG vs PNG vs WebP: Which Image Format Should You Use?",
-    excerpt:
-      "Three formats cover almost every image on the web. Learn what each one is good at and how to choose in a few seconds.",
-    category: "Image",
-    readingTime: "6 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-purple-500 to-violet-600",
-    icon: "image",
-    image: "/images/image_formats.jpg",
-    intro:
-      "Saving an image usually means picking a format from a list without much thought. The choice matters more than it looks: the wrong one gives you a blurry logo or a photo ten times larger than it needs to be.",
-    takeaways: [
-      "JPG is lossy and best for photographs.",
-      "PNG is lossless and supports transparency.",
-      "WebP offers both modes in smaller files.",
-      "Choose by content: photo, graphic or transparent.",
-    ],
-    content: [
-      {
-        heading: "JPG: small files for photos",
-        paragraphs: [
-          "JPG compresses by discarding detail the eye is unlikely to miss. On photographs, with their soft gradients and natural noise, that works extremely well — files shrink dramatically with no visible change.",
-          "It struggles with sharp edges and flat colour, where its compression shows up as fuzzy halos around text and lines. It also cannot store transparency.",
-        ],
-      },
-      {
-        heading: "PNG: every pixel, exactly",
-        paragraphs: [
-          "PNG is lossless: what you save is exactly what you get back. That makes it the right choice for screenshots, logos, diagrams and anything with text, and it supports transparent backgrounds.",
-          "The price is size. A photograph saved as PNG is often several times larger than the same picture as a good-quality JPG.",
-        ],
-      },
-      {
-        heading: "WebP: the modern all-rounder",
-        paragraphs: [
-          "WebP can work in either mode. Its lossy mode competes with JPG at smaller file sizes, and its lossless mode competes with PNG while still supporting transparency. Every modern browser can display it.",
-          "The main reason not to use it is compatibility outside the browser: some older apps and upload forms still expect JPG or PNG.",
-        ],
-      },
-      {
-        heading: "Choosing in practice",
-        paragraphs: [
-          "For photos, use JPG or lossy WebP. For screenshots, logos and graphics, use PNG or lossless WebP. If you need a transparent background, JPG is out.",
-          "The same logic applies when you extract frames from a video: JPG for a large batch of stills, PNG for the few frames you plan to edit. Video to Images can export frames in all three formats, and its Image Compressor reduces the size of images you already have.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "what-to-put-on-your-link-in-bio-page",
-    title: "What to Put on Your Link in Bio Page (and What to Leave Out)",
-    excerpt:
-      "A bio page works best when it is short and deliberate. Learn how to choose, order and label your links so visitors actually tap them.",
-    category: "Creator",
-    readingTime: "5 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-violet-500 to-fuchsia-600",
-    icon: "link",
-    image: "/images/screens/linkinbio-1.jpg",
-    intro:
-      "A link in bio page can hold as many links as you like, which is exactly the trap. The pages that work are the ones that make a visitor's next step obvious within a couple of seconds.",
-    takeaways: [
-      "Lead with the one thing you most want visitors to do.",
-      "A handful of clear links beats a long list.",
-      "Label links by what the visitor gets, not what you call it.",
-      "Review your click numbers and prune what nobody taps.",
-    ],
-    content: [
-      {
-        heading: "Start with one priority",
-        paragraphs: [
-          "Decide what you want most this month — a new video watched, a product bought, a newsletter joined — and put that link first. People tap the top of a list far more than the bottom, so the order is doing real work.",
-          "When your priority changes, move the link. That is the whole advantage of a bio page: you update one place and every profile that points to it is current.",
-        ],
-      },
-      {
-        heading: "Keep the list short",
-        paragraphs: [
-          "Every extra link makes the others a little less likely to be chosen. Most pages are well served by three to six links plus a row of social icons.",
-          "Old campaigns, finished giveaways and last year's event should come off. A short, current page looks more trustworthy than a long, stale one.",
-        ],
-      },
-      {
-        heading: "Write labels people understand",
-        paragraphs: [
-          "A label should say what the visitor gets. Watch my latest video or Shop the summer collection tells them more than a bare brand name or an internal project title.",
-          "Add a clear profile picture, your name and a one-line bio so people are sure they have landed in the right place.",
-        ],
-      },
-      {
-        heading: "Let the numbers decide",
-        paragraphs: [
-          "Guessing which links matter is unnecessary when you can see the clicks. Link in Bio shows how many views your page gets and how often each link is tapped.",
-          "Check it every few weeks. Promote what performs, rewrite what does not, and remove what nobody uses.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "how-to-compress-crop-and-resize-images",
-    title: "How to Compress, Crop and Resize Images for the Web",
-    excerpt:
-      "Three small edits make images load faster and fit properly. Learn what each one does and the order that gives the best result.",
-    category: "Image",
-    readingTime: "5 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-purple-500 to-violet-600",
-    icon: "scissors",
-    image: "/images/image_editing.jpg",
-    intro:
-      "Most images that slow a page down are not badly compressed — they are simply far bigger than the space they are shown in. Resizing, cropping and compressing each solve a different part of that problem.",
-    takeaways: [
-      "Resizing changes the pixel dimensions of the whole image.",
-      "Cropping removes edges to change the shape or focus.",
-      "Compressing reduces file size at the same dimensions.",
-      "Crop, then resize, then compress for the best quality.",
-    ],
-    content: [
-      {
-        heading: "Three different jobs",
-        paragraphs: [
-          "Resizing scales the whole picture to new dimensions, for example from 4000 pixels wide down to 1200. Cropping cuts away part of the picture, which changes its shape and what it focuses on. Compressing keeps the dimensions and reduces how many bytes are used to store them.",
-          "They are easy to confuse because all three make the file smaller, but they change different things — and only one of them changes what is actually in the frame.",
-        ],
-      },
-      {
-        heading: "Getting the shape right",
-        paragraphs: [
-          "Different places expect different shapes. A square 1:1 crop suits profile pictures and many feed posts, 16:9 suits video thumbnails and banners, and 4:3 is a comfortable general-purpose shape.",
-          "Cropping to the right ratio yourself means you decide what stays in the frame, instead of leaving a platform to cut off someone's head automatically.",
-        ],
-      },
-      {
-        heading: "The order that works",
-        paragraphs: [
-          "Crop first, so you are only working with the part you want. Resize next, to the largest size the image will actually be displayed at. Compress last, because compression works best when it is the final step and nothing is rescaled afterwards.",
-          "For photos, a quality setting somewhere around 70 to 85 percent is usually indistinguishable from the original at a fraction of the size.",
-        ],
-      },
-      {
-        heading: "Doing it in your browser",
-        paragraphs: [
-          "Video to Images includes Image Crop, Image Resize and Image Compressor tools. Image Crop offers 1:1, 16:9 and 4:3 presets as well as a custom shape with a live preview.",
-          "All three process the image on your own device, so your pictures are not uploaded.",
-        ],
-      },
-    ],
-  },
 ];
 
 /** Returns a single article by slug, or null if unknown. */
@@ -1143,6 +958,8 @@ export const docs: Doc[] = [
   { icon: "film", title: "Editing Video", text: "Crop, resize, compress and cut Shorts cleanly right inside your browser.", steps: 7, href: "/learn/video" },
   { icon: "image", title: "Making GIFs & Frames", text: "Turn clips into GIFs and extract image frames while keeping your files private.", steps: 5, href: "/learn/image" },
   { icon: "link", title: "Building a Bio Page", text: "Create, theme and publish your personal Link in Bio profile.", steps: 6, href: "/learn/creator" },
+  { icon: "sliders", title: "Audio to Text & Subtitles", text: "Transcribe or translate speech, make SRT subtitles and clean up background noise.", steps: 4, href: "/learn/audio" },
+  { icon: "layout", title: "Small Business Websites", text: "Plan a simple site, check it in Search Console and keep it fast.", steps: 3, href: "/learn/websites" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -1234,21 +1051,36 @@ export const legalPages: LegalPage[] = [
     slug: "privacy",
     title: "Privacy Policy",
     description: "How CodeLove handles the limited data involved in using our tools, including analytics, cookies and advertising.",
-    updated: "October 2026",
+    updated: "December 2026",
     intro:
-      "CodeLove is built privacy-first. Most of our tools run entirely in your browser, and we collect as little as possible. This page explains what that means in plain language.",
+      "CodeLove is a set of free websites and tools made by Gowtham, an independent developer in India. This page explains in plain language what data is involved when you use codelove.in and the CodeLove sites (*.codelove.in), why, and what you can do about it.",
     sections: [
       {
-        heading: "What we collect",
+        heading: "Files you open in our tools",
         paragraphs: [
-          "Many CodeLove tools process your files and data directly in your browser — those files are never uploaded to us. For features that do require a server, we only handle what is strictly needed to perform the task, and we do not keep your content afterwards.",
-          "Some CodeLove sites use Google Analytics to collect aggregated usage data (such as which pages are visited) so we can understand what is useful and improve the product. We do not sell your data.",
+          "Many CodeLove tools process your files directly in your browser, so those files are not sent to us. Each product page says how that tool works.",
+          "Some tools offer optional AI features that use Google Gemini with your own Gemini API key (for example Audio to Text, Audio Translator and Video Maker). When you use those features, the audio, video or text you choose is sent from your browser straight to Google's API under your key and Google's terms. Your key is stored only in your browser's local storage, and we never receive it.",
+          "Tools that publish something for you, such as a Link in Bio page or a Minisites website, store the content you publish so that it can be shown to visitors. You can edit or delete it from your account.",
+        ],
+      },
+      {
+        heading: "Visit statistics",
+        paragraphs: [
+          "We use Google Analytics to understand which pages and tools are used. It collects data such as pages viewed, approximate location, device and browser type.",
+          "We also run a small first-party counter on our sites. It records visit counts per day: pages viewed, time spent, clicks on links and buttons, the referring site, device type, browser and time zone. On sites where you sign in, it also records which account signed in and when, so that we can see which tools are used regularly. This data is stored in Google Firebase, is visible only to the site owner, and is never sold or shared for advertising.",
+        ],
+      },
+      {
+        heading: "Community board and contact",
+        paragraphs: [
+          "Messages you post on the Community board are public, along with the name you enter. Do not post personal details there. You can edit or delete your own message from the browser you posted it from, or ask us to remove it.",
+          "The contact form opens your own email app. We only receive what you choose to send, and we use it only to reply to you.",
         ],
       },
       {
         heading: "Cookies & local storage",
         paragraphs: [
-          "We use local storage for small preferences such as your light/dark theme. Analytics and advertising cookies are described below and on our Cookie Policy page.",
+          "We use local storage for small preferences such as your light/dark theme and tool settings. Analytics and advertising cookies are described below and on our Cookie Policy page.",
         ],
       },
       {
@@ -1266,7 +1098,20 @@ export const legalPages: LegalPage[] = [
       {
         heading: "Your choices",
         paragraphs: [
-          "You can clear cookies and local storage from your browser at any time. If you have a question about your data or want something removed, contact us and we will help.",
+          "You can clear cookies and local storage from your browser at any time, block cookies in your browser settings, or use a browser extension that blocks analytics. Visitors in the European Economic Area, the UK and Switzerland are asked for consent before personalised ads are shown, and can change that choice later.",
+          "If you have a question about your data or want something removed, email gowtham@codelove.in and I will reply as soon as I can.",
+        ],
+      },
+      {
+        heading: "Children",
+        paragraphs: [
+          "CodeLove is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child has posted personal details on the Community board, contact us and it will be removed.",
+        ],
+      },
+      {
+        heading: "Changes to this policy",
+        paragraphs: [
+          "When a tool changes the way it handles data, this page is updated and the date at the top changes.",
         ],
       },
     ],
@@ -1437,6 +1282,8 @@ export const footerColumns = [
       { label: "3D Model Guides", href: "/learn/3d-models" },
       { label: "YouTube & Shorts Guides", href: "/learn/youtube" },
       { label: "Game Guides", href: "/learn/games" },
+      { label: "Audio Guides", href: "/learn/audio" },
+      { label: "Website Guides", href: "/learn/websites" },
     ],
   },
   {
@@ -1460,250 +1307,12 @@ export const footerColumns = [
 ];
 
 export const blogs: Article[] = [
+  ...launchBlogs,
+  ...deepBlogs,
   ...newBlogs,
-  {
-    slug: "introducing-3d-models",
-    title: "Introducing 3D Models: A Free GLB Library",
-    excerpt: "A new CodeLove product: thousands of free 3D models you can preview in the browser and download as GLB files.",
-    category: "Announcements",
-    readingTime: "4 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-indigo-500 to-violet-600",
-    icon: "box",
-    featured: true,
-    image: "/images/screens/models-1.jpg",
-    intro: "CodeLove has a new product, and it is a different kind of tool from the ones before it. 3D Models is a library of free 3D assets you can inspect in your browser and download for your own projects.",
-    takeaways: ["6,700+ free models", "Live 3D preview", "Open licences shown on every model", "Single-file GLB downloads"],
-    content: [
-      {
-        heading: "What is in the library",
-        image: "/images/screens/models-1.jpg",
-        paragraphs: [
-          "The library holds more than 6,700 models: rigged characters and animals, vehicles, buildings, furniture, food, nature and space. They are organised into categories and collections, so you can browse a whole matching kit instead of hunting for pieces one at a time.",
-          "Every model has its own page with a live 3D preview, its triangle count, its file size and its licence."
-        ]
-      },
-      {
-        heading: "Made to be used",
-        paragraphs: [
-          "Each model is a single GLB file with its textures inside, so there are no loose folders to keep track of. You can download one model, or a whole collection as a single zip that includes the licence and an attribution file.",
-          "The rigged human characters can play a set of motion clips, there is a viewer for inspecting your own GLB files, and a scene builder lets you place models together and export the result."
-        ]
-      },
-      {
-        heading: "Free, with the licence in plain sight",
-        paragraphs: [
-          "We did not make these models. They are the work of their original authors, published under open licences that allow anyone to use them, including in commercial projects. Some ask for a credit, and each model page tells you exactly which licence applies.",
-          "You will find the library at models.codelove.in, or through the Products page here on CodeLove."
-        ]
-      }
-    ]
-  },
-  {
-    slug: "video-to-frame-is-now-video-to-images",
-    title: "Video to Frame Is Now Video to Images",
-    excerpt: "Our frame extractor has grown into a set of eight video and image tools, all running in your browser.",
-    category: "Updates",
-    readingTime: "3 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-fuchsia-500 to-rose-600",
-    icon: "film",
-    featured: false,
-    image: "/images/screens/videotoimages-1.jpg",
-    intro: "Video to Frame started as one tool that did one job. It now sits alongside seven others, so the product has a new name to match: Video to Images.",
-    takeaways: ["Eight tools in one place", "Video and image editing", "Nothing is uploaded", "Free, with no watermark"],
-    content: [
-      {
-        heading: "What is included",
-        image: "/images/screens/videotoimages-1.jpg",
-        paragraphs: [
-          "For video there are five tools: Video to Frame for extracting stills, Video to MP3 for saving the audio track, and Video Compressor, Video Crop and Video Resize for getting a clip to the right size and shape.",
-          "For images there are three: Image Compressor, Image Crop and Image Resize."
-        ]
-      },
-      {
-        heading: "Still local-first",
-        paragraphs: [
-          "Every tool processes your file on your own device. The video or image you drop in is not uploaded to a server, which keeps large files fast to work with and private files private.",
-          "There is no account to create and no watermark on what you export."
-        ]
-      },
-      {
-        heading: "Where to find it",
-        paragraphs: [
-          "The tools live at videotoimages.codelove.in. If you bookmarked the old frame extractor, Video to Frame is still there as the first tool in the list."
-        ]
-      }
-    ]
-  },
-  {
-    slug: "video-to-gif-is-a-full-gif-toolkit",
-    title: "Video to GIF Is Now a Full GIF Toolkit",
-    excerpt: "Converting a clip is only the first step. Video to GIF now includes tools to crop, resize, compress and convert GIFs back to video.",
-    category: "Updates",
-    readingTime: "3 min read",
-    author: "Gowtham",
-    published: "Oct 10, 2026",
-    updated: "Oct 10, 2026",
-    gradient: "from-rose-500 to-pink-600",
-    icon: "play",
-    featured: false,
-    image: "/images/screens/videotogif-1.jpg",
-    intro: "Making a GIF is rarely a single step. You convert the clip, notice it is too large, crop out the edges and shrink it again. Video to GIF now covers that whole loop.",
-    takeaways: ["Eight GIF and video tools", "Convert in both directions", "Crop, resize and compress", "Runs in your browser"],
-    content: [
-      {
-        heading: "The tools",
-        image: "/images/screens/videotogif-1.jpg",
-        paragraphs: [
-          "Alongside the original Video to GIF converter there is now GIF to Video, which turns an animated GIF into a much lighter MP4. GIF Resize, GIF Crop and GIF Compressor handle the clean-up after a conversion.",
-          "Three matching tools work on the source clip before you convert it: Video Crop, Video Resize and Video Compressor."
-        ]
-      },
-      {
-        heading: "Why the extra steps matter",
-        paragraphs: [
-          "GIF is an inefficient format, so small decisions make a large difference to file size. Cropping away empty edges and resizing to the size the GIF will actually be shown at often does more than any compression setting.",
-          "Having those steps next to the converter means you can fix a heavy GIF without starting again."
-        ]
-      },
-      {
-        heading: "Private by design",
-        paragraphs: [
-          "As before, the work happens on your own device. Your clips are not uploaded, and nothing you export carries a watermark. You will find the toolkit at videotogif.codelove.in."
-        ]
-      }
-    ]
-  },
-  {
-    slug: "welcome-to-the-new-platform",
-    title: "Welcome to the New CodeLove Platform",
-    excerpt: "We have completely redesigned the platform to bring you faster tools, better guides, and a unified workspace.",
-    category: "Announcements",
-    readingTime: "5 min read",
-    author: "Gowtham",
-    published: "Jul 8, 2026",
-    updated: "Jul 8, 2026",
-    gradient: "from-blue-500 to-indigo-600",
-    icon: "sparkles",
-    featured: true,
-    image: "/og.png",
-    intro: "Welcome to the all-new CodeLove platform! This is our first official blog post on the new infrastructure, and we have so much to share with you.",
-    takeaways: ["Lightning fast performance", "New Learning Center", "Better video tools", "Five focused products"],
-    content: [
-      {
-        heading: "A New Beginning for CodeLove",
-        image: "/og.png",
-        paragraphs: [
-          "For the past few months, we have been quietly working behind the scenes. We listened to your feedback, analyzed how you used our tools, and realized that our old architecture was simply not scaling well enough to support the ambitious features we wanted to build.",
-          "Today, we are thrilled to unveil the completely rebuilt CodeLove platform. We migrated our entire stack to Next.js App Router, completely revamped our design system, and optimized every single page to load in under a second."
-        ]
-      },
-      {
-        heading: "What's new in this release?",
-        paragraphs: [
-          "First and foremost, performance. Everything you click should feel instant. By leveraging server components and aggressive static generation, the platform now uses 60% less client-side JavaScript.",
-          "We also introduced the brand new Learning Center. Previously, our tutorials were scattered. Now, they are organized by topic, so guides about video, images, downloads, creator tools and 3D models are each in one place."
-        ]
-      },
-      {
-        heading: "What happens next?",
-        paragraphs: [
-          "This is just day one. Over the next few weeks, we will be rolling out more browser-based video and image utilities, along with new guides for every product.",
-          "We want to thank our incredible community for sticking with us. We built this platform for you, and we cannot wait to see what you create using it. Stay tuned for more updates right here on the blog!"
-        ]
-      }
-    ]
-  },
-  {
-    slug: "july-2026-update",
-    title: "July 2026 Update: Browser-based Video Tools",
-    excerpt: "This month we are rolling out new video utilities that process everything directly in your browser.",
-    category: "Updates",
-    readingTime: "4 min read",
-    author: "Gowtham",
-    published: "Jul 1, 2026",
-    updated: "Jul 1, 2026",
-    gradient: "from-rose-500 to-pink-600",
-    icon: "film",
-    featured: true,
-    image: "/images/videocomp_spatial.png",
-    intro: "We are incredibly excited to announce our newest suite of tools: CodeLove Video Utilities.",
-    takeaways: ["Video to GIF conversion", "High-res frame extraction", "100% private", "No uploads required"],
-    content: [
-      {
-        heading: "The problem with cloud video editors",
-        image: "/images/videoformats.png",
-        paragraphs: [
-          "We have all been there. You have a 500MB video and you just need to extract a single frame or convert a 3-second clip into a GIF. Most online tools require you to upload that massive file to their servers, wait in a processing queue, and then download the result—often with an ugly watermark plastered across it.",
-          "Not only is this incredibly slow and frustrating, but it also poses a massive privacy risk. Why should a random server have access to your personal videos just to make a GIF?"
-        ]
-      },
-      {
-        heading: "Enter Local-First Processing",
-        image: "/images/videocompression.png",
-        paragraphs: [
-          "Our new Video to GIF and Video to Frame tools fix this by moving the entire processing engine into your web browser. When you drop a video into CodeLove, it never leaves your computer.",
-          "Using WebAssembly and modern browser APIs, we compile powerful video processing tools to run locally. This means instant loads, zero upload times, and complete privacy."
-        ]
-      },
-      {
-        heading: "Available today",
-        image: "/images/screens/videotogif-1.jpg",
-        paragraphs: [
-          "Both Video to GIF and Video to Frame are available starting today, completely free of charge and without watermarks. Try them out in the Products section and let us know what you think!"
-        ]
-      }
-    ]
-  },
-  {
-    slug: "why-local-first-development",
-    title: "Why We Chose a Local-First Architecture",
-    excerpt: "How running utilities directly in the browser protects user privacy and reduces server costs.",
-    category: "Engineering",
-    readingTime: "6 min read",
-    author: "Gowtham",
-    published: "Jun 28, 2026",
-    updated: "Jun 28, 2026",
-    gradient: "from-emerald-500 to-teal-600",
-    icon: "zap",
-    featured: false,
-    image: "/images/videoformats.png",
-    intro: "Building web tools has fundamentally changed. With the power of WebAssembly, we no longer need to send user data to servers.",
-    takeaways: ["Privacy by default", "Zero latency interactions", "WebAssembly power", "Massive cost reductions"],
-    content: [
-      {
-        heading: "The old way of building web apps",
-        image: "/images/videocompression.png",
-        paragraphs: [
-          "Traditionally, turning a clip into a GIF, pulling frames out of a video or compressing an image meant uploading the file to a cloud server. The server would do the heavy lifting and send the result back to the user.",
-          "This architecture is expensive to scale, slow for users on poor connections, and terrible for privacy. If the file is a private family video or an unreleased client project, the last thing you want is for it to travel across the internet."
-        ]
-      },
-      {
-        heading: "The WebAssembly revolution",
-        paragraphs: [
-          "WebAssembly (WASM) allows us to take high-performance code written in languages like C++ or Rust and run it directly in the browser at near-native speeds. This changes everything.",
-          "By utilizing WASM, our video, GIF and image tools can perform complex operations directly on your machine. The browser becomes the server."
-        ]
-      },
-      {
-        heading: "Win-Win for Everyone",
-        image: "/images/videoformats.png",
-        paragraphs: [
-          "For users, this means instant results and complete peace of mind knowing their data is secure. For us, it means our server costs remain incredibly low because we are not paying for compute power to process your files.",
-          "This local-first approach is the guiding philosophy behind every new tool we build at CodeLove."
-        ]
-      }
-    ]
-  },
 ];
 
-export const blogCategories = ["All", "Announcements", "Updates", "Engineering", "Design"];
+export const blogCategories = ["All", "Announcements", "Updates"];
 
 
 /* ------------------------------------------------------------------ */

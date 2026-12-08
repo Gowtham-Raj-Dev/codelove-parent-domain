@@ -76,6 +76,28 @@ const CATEGORY_NOTES: Record<string, { overview: string; tips: string[]; toolHre
     toolHref: "/products/voltarc",
     toolLabel: "Explore VOLTARC & 3D Games",
   },
+  audio: {
+    overview:
+      "Good audio work starts with a clean recording. Speech-to-text, translation and subtitles are only as accurate as the sound you feed them, so it pays to understand microphone distance, room echo, background noise and how speech models handle accents and mixed languages like Tanglish or Hinglish.",
+    tips: [
+      "Record close to the mic in a soft-furnished room: less echo means fewer transcription mistakes.",
+      "Remove steady hum and hiss before transcribing, but stop before the voice starts to sound robotic.",
+      "Always read a transcript or translation once before you publish it as subtitles.",
+    ],
+    toolHref: "/products/audiototext",
+    toolLabel: "Open Audio to Text",
+  },
+  websites: {
+    overview:
+      "A small website only needs a few clear pages, honest text, real photos and a fast way to contact you. After it is live, Search Console tells you whether Google has indexed it and which searches show it, while page speed and clear titles decide how well those pages do.",
+    tips: [
+      "Start with Home, Services, About and Contact; add more pages only when you have something to say.",
+      "Give every page a unique title and description, and submit a sitemap in Search Console.",
+      "Keep photos small (WebP, under about 200 KB) so the site loads quickly on mobile data.",
+    ],
+    toolHref: "/products/minisites",
+    toolLabel: "Make a site with Minisites",
+  },
 };
 
 /* Pre-render every category page at build time. */
