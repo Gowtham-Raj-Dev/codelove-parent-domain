@@ -8,7 +8,8 @@ import { products, isProductLive, type Product } from "@/lib/data";
 
 const ROW1_SLUGS = [
   "voltarc",
-  "apps",
+  "pbr-textures",
+  "icons",
   "satisfying-video-maker",
   "webly",
   "iloveconvert",
@@ -17,6 +18,7 @@ const ROW1_SLUGS = [
 ];
 
 const ROW2_SLUGS = [
+  "hdri",
   "videomaker",
   "linkinbio",
   "videotogif",
@@ -24,6 +26,7 @@ const ROW2_SLUGS = [
   "games",
   "utubeflow",
   "javaplay",
+  "apps",
 ];
 
 function MarqueeProductCard({ product }: { product: Product }) {

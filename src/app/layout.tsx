@@ -48,6 +48,9 @@ const NETWORK_URLS = [
   "https://noiseremover.codelove.in",
   "https://audiototext.codelove.in",
   "https://audiotranslator.codelove.in",
+  "https://icons.codelove.in",
+  "https://hdri.codelove.in",
+  "https://pbr-textures.codelove.in",
   "https://apps.codelove.in",
 ];
 // Default social preview image (public/og.png, 1200x630). Pages without their own image fall back to it.
@@ -174,6 +177,9 @@ const SITE_NAV = [
   { name: "Free AI Video Maker", description: "Type a script, get a talking cartoon or text video with AI voices — free, no watermark.", url: "https://videomaker.codelove.in" },
   { name: "Video Cut — Shorts Cutter", description: "Split and crop videos into 9:16 YouTube Shorts & Reels.", url: "https://videocut.codelove.in" },
   { name: "Free 3D Models (GLB)", description: "8,500+ free GLB/glTF 3D models with live viewer.", url: "https://models.codelove.in" },
+  { name: "Seamless PBR Textures", description: "1,080+ free CC0 PBR material maps, image-to-PBR generator and 3D model texturer.", url: "https://pbr-textures.codelove.in" },
+  { name: "HDRI Studio — 3D Skies", description: "640+ free procedural CC0 3D environment maps and optical lighting lab.", url: "https://hdri.codelove.in" },
+  { name: "VectorIcons — SVG & UI", description: "4,100+ free crisp SVG icons, pure CSS loaders and UI component blocks.", url: "https://icons.codelove.in" },
   { name: "Free 3D Browser Games", description: "14+ free 3D games ready to play in your browser.", url: "https://games.codelove.in" },
   { name: "Learning Center", description: "Step-by-step tutorials and guides across video, 3D, and web.", url: `${SITE}/learn` },
   { name: "CodeLove Blog", description: "Articles, product deep-dives, and developer guides.", url: `${SITE}/blog` },

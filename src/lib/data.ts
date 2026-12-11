@@ -513,6 +513,90 @@ export const products: Product[] = [
     cardImage: "/images/screens/minisites-1.jpg",
     cta: "Make Your Site",
   },
+  {
+    slug: "icons",
+    name: "VectorIcons",
+    icon: "sparkles",
+    domain: "icons.codelove.in",
+    url: "https://icons.codelove.in",
+    tagline: "4,100+ free SVG icons, CSS loaders & UI blocks",
+    description:
+      "Copy crisp MIT/CC0 SVG icons, React JSX components, data URIs, pure CSS loaders, and animated UI blocks with instant stroke weight, corner radius, size, and color customization.",
+    features: [
+      "4,100+ crisp vector SVG icons across 24+ categories",
+      "Instant SVG, React JSX, Data URI & PNG download",
+      "Built-in Pure CSS Loaders & UI Component Blocks",
+      "Live stroke, size, color & backdrop controls",
+    ],
+    gradient: "from-violet-600 to-indigo-600",
+    accent: "#6d28d9",
+    status: "New",
+    category: "Design",
+    logo: "/logos/icons.svg",
+    ...shots("icons", [
+      "4,100+ crisp vector SVG icons with live stroke, size and color controls",
+      "Built-in Pure CSS Loaders and copy-paste UI component blocks",
+      "One-click SVG, React JSX, Data URI, or downloadable sprite export",
+    ]),
+    cardImage: "/images/screens/icons-1.jpg",
+    cta: "Browse Icons",
+  },
+  {
+    slug: "hdri",
+    name: "HDRI Studio",
+    icon: "globe",
+    domain: "hdri.codelove.in",
+    url: "https://hdri.codelove.in",
+    tagline: "640+ free CC0 3D skies & optical lighting lab",
+    description:
+      "Preview and download 640+ equirectangular HDRI environment maps for Blender, Three.js, Unreal, and Unity — with a real-time PBR reflection dome, camera EV/exposure lab, and sun azimuth controls.",
+    features: [
+      "640+ procedural CC0 3D sky & studio HDRI maps",
+      "Real-time WebGL PBR chrome, glass & clay lighting dome",
+      "Interactive sun elevation, azimuth & EV exposure controls",
+      "Export EXR, HDR & tonemapped equirectangular previews",
+    ],
+    gradient: "from-sky-500 to-indigo-600",
+    accent: "#0ea5e9",
+    status: "New",
+    category: "3D",
+    logo: "/logos/hdri.svg",
+    ...shots("hdri", [
+      "640+ CC0 equirectangular HDRI environment maps with real-time WebGL reflections",
+      "Interactive Optical Lighting Lab: test exposure, sun elevation and azimuth",
+      "Export equirectangular HDR, EXR and reference spheres straight into Blender or Three.js",
+    ]),
+    cardImage: "/images/screens/hdri-1.jpg",
+    cta: "Open HDRI Studio",
+  },
+  {
+    slug: "pbr-textures",
+    name: "PBR Textures",
+    icon: "palette",
+    domain: "pbr-textures.codelove.in",
+    url: "https://pbr-textures.codelove.in",
+    tagline: "1,080+ seamless CC0 materials & 3D model texturer",
+    description:
+      "Preview 1,080+ tileable CC0 PBR material packs across 12 3D meshes, convert any photo into Normal, Roughness, Height & AO maps in your browser, or upload a .GLB/.OBJ 3D model to texture and export it.",
+    features: [
+      "1,080+ seamless CC0 PBR textures across 12 categories",
+      "Built-in Image-to-PBR generator (Normal, Roughness, AO, Height)",
+      "Upload & texture .GLB / .OBJ 3D models right in the browser",
+      "512px, 1K & 2K PNG/WebP map packs + live 3D inspection",
+    ],
+    gradient: "from-zinc-900 to-neutral-700",
+    accent: "#111827",
+    status: "New",
+    category: "3D",
+    logo: "/logos/pbr-textures.svg",
+    ...shots("pbr-textures", [
+      "1,080+ seamless CC0 PBR materials previewed on 12 interactive 3D meshes",
+      "Convert any photo into tileable Albedo, Normal, Roughness, Height & AO maps",
+      "Upload a .GLB or .OBJ 3D model, apply any PBR texture set, and export it in 3D",
+    ]),
+    cardImage: "/images/screens/pbr-textures-1.jpg",
+    cta: "Explore PBR Studio",
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -824,6 +908,54 @@ export const productDetails: Record<string, ProductDetail> = {
       { q: "Is the translation free?", a: "Yes. Translation uses your own free Google Gemini key and the English voice is made on your device, so there is nothing to pay." },
       { q: "Can I get English subtitles for a video in another language?", a: "Yes. Translate the video, then download Subtitles (.srt) and upload them in YouTube Studio or your editor." },
       { q: "Does it copy the speaker's voice?", a: "No. You choose from nine natural English voices; there is no voice cloning." },
+    ],
+  },
+  icons: {
+    overview:
+      "VectorIcons is a free, zero-signup vector workstation packed with 4,100+ crisp SVG icons, Pure CSS loaders, and production UI component blocks. Adjust stroke width, pixel size, corner roundness, and color on the fly, inspect icons against dark or light backdrops, and copy clean SVG, React JSX, Data URI, CSS mask, or download ready-to-use SVG files and sprite sheets.",
+    highlights: ["4,100+ SVG icons", "CSS loaders & UI blocks", "React JSX & SVG copy", "100% free & MIT"],
+    steps: [
+      { icon: "search", title: "Search or browse", text: "Filter 4,100+ vector icons by name, tag, or 24+ domain categories like AI, Fintech, UI, and 3D." },
+      { icon: "sliders", title: "Tune stroke & size", text: "Customize stroke width, pixel dimensions, color hex, and backdrop directly in the inspector." },
+      { icon: "code", title: "Pick output format", text: "Copy clean SVG markup, React JSX component code, CSS Data URI, or switch tabs for Pure CSS loaders." },
+      { icon: "download", title: "Export & build", text: "Download individual SVGs, PNG rasterizations, or full multi-icon ZIP bundles with zero sign-up." },
+    ],
+    faqs: [
+      { q: "Are the icons free for commercial projects?", a: "Yes. All icons, CSS loaders, and UI blocks are free to use in personal and commercial sites with no attribution required." },
+      { q: "Can I copy React JSX directly?", a: "Yes. Click any icon or loader to switch between SVG, React JSX, Tailwind/CSS, and Data URI with one-click copy." },
+      { q: "What else is included besides icons?", a: "VectorIcons includes dedicated Pure CSS Loaders (spinners, skeletons, pulse rings) and ready-to-copy UI Component Blocks." },
+    ],
+  },
+  hdri: {
+    overview:
+      "HDRI Studio gives 3D artists, game developers, and Three.js builders instant access to 640+ free CC0 procedural equirectangular environment skies and studio lighting rigs. Inspect reflections on live PBR chrome, frosted glass, and matte clay spheres in the WebGL dome, adjust sun elevation, azimuth, exposure (EV), and color temperature, then export high-dynamic-range files ready for Blender, Unreal Engine, Unity, or Three.js.",
+    highlights: ["640+ CC0 3D skies", "WebGL reflection lab", "Sun & EV controls", "Blender & Three.js ready"],
+    steps: [
+      { icon: "globe", title: "Pick an environment", text: "Browse outdoor golden hours, neon cyberpunk cities, softbox photo studios, overcast skies, and sci-fi domes." },
+      { icon: "sliders", title: "Test reflections live", text: "Orbit the live WebGL preview dome across mirror chrome, brushed metal, dielectric glass, and clay shaders." },
+      { icon: "zap", title: "Tune EV & sun angle", text: "Rotate azimuth, shift sun altitude, or dial EV stops inside the Optical Lighting Lab before exporting." },
+      { icon: "download", title: "Download HDR / EXR", text: "Export equirectangular HDR, EXR, or tonemapped panoramas for Blender World shaders or Three.js PMREMGenerator." },
+    ],
+    faqs: [
+      { q: "Do these HDRIs work in Blender and Three.js?", a: "Yes. Every equirectangular 2:1 panorama loads directly into Blender World nodes, Three.js RGBELoader/EXRLoader, Unreal Engine, and Unity." },
+      { q: "Are the skies CC0 licensed?", a: "Yes. All 640+ HDRI environments generated in HDRI Studio are CC0 public domain — free for games, architectural renders, and commercial apps." },
+      { q: "Can I preview how a 3D material looks under each sky?", a: "Yes. Toggle between chrome, brushed aluminum, matte clay, and glass test spheres right inside the live 3D viewer." },
+    ],
+  },
+  "pbr-textures": {
+    overview:
+      "PBR Textures combines a library of 1,080+ seamless CC0 3D materials with an interactive browser Model Texturer and an Image-to-PBR generator. Preview every wood, stone, metal, fabric, tile, or sci-fi material across 12 live 3D meshes, turn any regular photo into aligned Albedo, Normal, Roughness, Height, and Ambient Occlusion maps, or upload your own .GLB / .OBJ model (or import models from models.codelove.in) to texture and export it in 3D.",
+    highlights: ["1,080+ CC0 textures", "Photo to PBR maps", "3D GLB/OBJ texturer", "1K & 2K map packs"],
+    steps: [
+      { icon: "palette", title: "Pick or generate maps", text: "Choose from 1,080+ seamless materials across 12 categories or upload any photo in Image-to-PBR mode." },
+      { icon: "box", title: "Test across 12 meshes", text: "Orbit spheres, cubes, cylinders, vases, cloth, and preset .GLB assets with live UV tiling, normal depth, and roughness." },
+      { icon: "layout", title: "Texture your 3D model", text: "Drop in any .GLB or .OBJ file (including downloads from models.codelove.in) to wrap it in crisp PBR channels." },
+      { icon: "download", title: "Export maps or GLB", text: "Download individual 512px/1K/2K PNG or WebP PBR maps, ZIP texture packs, or your newly textured .GLB model." },
+    ],
+    faqs: [
+      { q: "Can I upload my own 3D model and apply PBR textures?", a: "Yes. Open the Model Texturer tab or drop any .GLB or .OBJ file into the 3D viewport to apply any material or custom photo-generated PBR set and export it back as a .GLB." },
+      { q: "Does Image-to-PBR upload my photos to a server?", a: "No. Albedo, Normal, Roughness, Height, and Ambient Occlusion maps are synthesized 100% locally in your browser." },
+      { q: "Does it pair with models.codelove.in?", a: "Yes. You can grab free .GLB assets from models.codelove.in and immediately wrap them in custom seamless PBR textures inside pbr-textures.codelove.in." },
     ],
   },
 };
@@ -1262,6 +1394,9 @@ export const footerColumns = [
       { label: "Noise Remover", href: "/products/noiseremover" },
       { label: "Audio to Text", href: "/products/audiototext" },
       { label: "Audio Translator", href: "/products/audiotranslator" },
+      { label: "VectorIcons", href: "/products/icons" },
+      { label: "HDRI Studio", href: "/products/hdri" },
+      { label: "PBR Textures", href: "/products/pbr-textures" },
       { label: "All Products", href: "/products" },
     ],
   },

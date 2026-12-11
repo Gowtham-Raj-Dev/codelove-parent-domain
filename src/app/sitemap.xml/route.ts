@@ -11,7 +11,7 @@ export const dynamic = "force-static";
  * own `updated` date; a hub page uses its newest listed item; product and other fixed pages use the dates below.
  * Bump these when you change those pages (a product page, /tools, /about…).
  */
-const PRODUCTS_UPDATED = "2026-12-08";
+const PRODUCTS_UPDATED = "2026-12-11";
 const STATIC_UPDATED: Record<string, string> = {
   "/tools": "2026-12-06",
   "/about": "2026-12-06",

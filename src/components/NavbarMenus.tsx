@@ -26,23 +26,23 @@ const APP_GROUPS: AppGroup[] = [
   },
   {
     title: "Creator & Web",
-    hint: "Sites & YouTube",
+    hint: "Sites, icons & YouTube",
     icon: "layout",
-    slugs: ["linkinbio", "minisites", "utubeflow", "webly", "iloveconvert"],
+    slugs: ["icons", "linkinbio", "minisites", "utubeflow", "webly", "iloveconvert"],
   },
   {
-    title: "3D & Games",
-    hint: "Models & games",
+    title: "3D, HDRI & Games",
+    hint: "Models, PBR, skies & games",
     icon: "box",
-    slugs: ["models", "games", "voltarc", "javaplay", "apps"],
+    slugs: ["models", "pbr-textures", "hdri", "games", "voltarc", "javaplay", "apps"],
   },
 ];
 
 /** The newest product, shown in the strip at the bottom of the Studio Apps menu. */
-const FEATURED_SLUG = "audiotranslator";
+const FEATURED_SLUG = "pbr-textures";
 
 /** Only the latest launches get a "New" badge in the menu, so the badge still means something. */
-const RECENT_SLUGS = new Set(["audiototext", "audiotranslator", "noiseremover"]);
+const RECENT_SLUGS = new Set(["icons", "hdri", "pbr-textures"]);
 
 /** Both menus use the same black panel in light and dark themes. */
 const PANEL =

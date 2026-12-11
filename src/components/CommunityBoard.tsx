@@ -74,6 +74,9 @@ const SITE_LABELS: Record<string, string> = {
   "voltarc.codelove.in": "VOLTARC",
   "toolkit.codelove.in": "Toolkit – Free Online Tools",
   "iloveconvert.codelove.in": "Toolkit – Free Online Tools", // old name; Toolkit posts still use this key
+  "icons.codelove.in": "VectorIcons",
+  "hdri.codelove.in": "HDRI Studio",
+  "pbr-textures.codelove.in": "PBR Textures",
 };
 
 function siteLabel(host: string): string {

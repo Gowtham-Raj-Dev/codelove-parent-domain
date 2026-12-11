@@ -25,16 +25,16 @@ const GROUPS: SubdomainGroup[] = [
     ],
   },
   {
-    title: "Converters, Web & Creator Tools",
-    subtitle: "Document/media batch conversions, visual web pages, bio hubs & Java sandbox.",
+    title: "Converters, Icons & Creator Tools",
+    subtitle: "SVG icons, UI blocks, batch file conversions, visual web pages & bio hubs.",
     icon: "layout",
-    slugs: ["iloveconvert", "webly", "linkinbio", "javaplay"],
+    slugs: ["icons", "iloveconvert", "webly", "linkinbio", "javaplay"],
   },
   {
-    title: "3D Models, Android Apps & Games",
-    subtitle: "Free Android game/tool APKs, WebGL PBR models and curated browser game portals.",
+    title: "3D Models, PBR, HDRI & Games",
+    subtitle: "WebGL GLB models, seamless PBR textures, HDRI lighting, Android APKs & games.",
     icon: "box",
-    slugs: ["apps", "models", "voltarc", "games"],
+    slugs: ["models", "pbr-textures", "hdri", "apps", "voltarc", "games"],
   },
 ];
 

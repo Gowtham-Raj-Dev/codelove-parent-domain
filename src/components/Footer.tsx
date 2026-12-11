@@ -7,6 +7,9 @@ import { footerColumns } from "@/lib/data";
 // Verified product apps & studios in the CodeLove ecosystem.
 const networkSites = [
   { label: "Free 3D models (GLB) library", href: "https://models.codelove.in" },
+  { label: "Seamless PBR Textures & 3D Texturer", href: "https://pbr-textures.codelove.in" },
+  { label: "HDRI Studio: Free 3D Skies & Lighting Lab", href: "https://hdri.codelove.in" },
+  { label: "VectorIcons: Free SVG Icons & CSS Loaders", href: "https://icons.codelove.in" },
   { label: "CodeLove Toolkit: 54 browser utilities & converters", href: "https://toolkit.codelove.in" },
   { label: "VOLTARC: instant HTML5 & 3D cloud arcade", href: "https://voltarc.codelove.in" },
   { label: "Satisfying Video Maker: physics & ASMR studio", href: "https://satisfying-video-maker.codelove.in" },
