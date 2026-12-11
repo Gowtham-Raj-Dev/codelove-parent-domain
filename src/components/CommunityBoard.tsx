@@ -60,7 +60,6 @@ const SITE_LABELS: Record<string, string> = {
   "linkinbio.codelove.in": "Link in Bio",
   "models.codelove.in": "3D Models",
   "games.codelove.in": "3D Games",
-  "downloader.codelove.in": "Insta Downloader",
   "videotogif.codelove.in": "Video to GIF",
   "videotoimages.codelove.in": "Video to Images",
   "utubeflow.codelove.in": "UTubeFlow",
@@ -505,7 +504,7 @@ export function CommunityBoard({
           ? rows.map((r) => (r.document ? parseDoc(r.document) : null)).filter((x): x is CommunityMessage => !!x)
           : []
       )
-        .filter((m) => !includeSubdomains || m.site === site || m.site.endsWith(".codelove.in") || (isLocal && m.site === "localhost"))
+        .filter((m) => !includeSubdomains || (m.site !== "downloader.codelove.in" && (m.site === site || m.site.endsWith(".codelove.in") || (isLocal && m.site === "localhost"))))
         .sort((a, b) => b.createdMs - a.createdMs);
       setMessages(list);
       // Auto-load reply threads for messages that have replies so users see Author + community replies immediately
