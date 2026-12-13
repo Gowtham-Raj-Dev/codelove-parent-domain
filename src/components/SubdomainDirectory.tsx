@@ -25,10 +25,10 @@ const GROUPS: SubdomainGroup[] = [
     ],
   },
   {
-    title: "Converters, Icons & Creator Tools",
-    subtitle: "SVG icons, UI blocks, batch file conversions, visual web pages & bio hubs.",
+    title: "Audio AI, Converters & Creator Tools",
+    subtitle: "AI audio translation, speech-to-text, noise removal, SVG icons, file converters & bio hubs.",
     icon: "layout",
-    slugs: ["icons", "iloveconvert", "webly", "linkinbio", "javaplay"],
+    slugs: ["audiotranslator", "audiototext", "noiseremover", "icons", "iloveconvert", "webly", "linkinbio", "minisites", "javaplay"],
   },
   {
     title: "3D Models, PBR, HDRI & Games",
