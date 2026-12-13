@@ -165,7 +165,7 @@ const themeScript = `
 const SITE_NAV = [
   { name: "Interactive Tools", description: "Run 8 local browser tools directly on codelove.in: image compression, social cropping, bitrate calculator, JSON, SERP/OG, contrast, and UUID.", url: `${SITE}/tools` },
   { name: "All Products & Tools", description: "Browse all free CodeLove web apps, creative studios, and Android APKs.", url: `${SITE}/products` },
-  { name: "VOLTARC Cloud Arcade", description: "Play 3,080+ free instant HTML5 and 3D WebGL browser games with zero downloads.", url: "https://voltarc.codelove.in" },
+  { name: "VOLTARC Cloud Arcade", description: "Play 10,000+ dedicated & 36,000+ free instant HTML5 and 3D WebGL browser games with zero downloads.", url: "https://voltarc.codelove.in" },
   { name: "CodeLove Android Apps", description: "Free offline 3D Android game and utility APKs including Kingdom Clash and VideoCut.", url: "https://apps.codelove.in" },
   { name: "Satisfying Video Maker", description: "Create 60 FPS geometric physics and ASMR video loops with collision audio.", url: "https://satisfying-video-maker.codelove.in" },
   { name: "Webly Analytics & SEO", description: "Inspect Search Console, Analytics, AdSense, and 30+ SEO checks in one dashboard.", url: "https://webly.codelove.in" },

@@ -181,10 +181,10 @@ export const products: Product[] = [
     url: "https://voltarc.codelove.in",
     tagline: "Instant-play browser cloud arcade",
     description:
-      "Discover over 3,000 instant-play HTML5 and 3D WebGL games organized across 190 genres — with portrait phone stages, light/dark theater mode, favorites, and zero downloads.",
+      "Play over 10,000 dedicated HTML5 & 3D WebGL game pages (plus 36,000+ more arcade titles) organized across 180+ genres on voltarc.codelove.in — with portrait phone stages, theater mode, favorites, and zero downloads.",
     features: [
-      "3,000+ instant-play HTML5 & 3D WebGL games",
-      "190 genres with instant search & device filters",
+      "10,000+ dedicated game pages + 36,000+ instant HTML5 titles",
+      "180+ genres with instant search & device filters",
       "Desktop widescreen & portrait phone stages",
       "Saved local favorites & recently played history",
     ],
@@ -701,10 +701,10 @@ export const productDetails: Record<string, ProductDetail> = {
   },
   voltarc: {
     overview:
-      "VOLTARC is an instant-play browser arcade featuring over 3,000 curated HTML5 and 3D WebGL games organized across 190 genres. Play widescreen action, racing, and puzzle games on desktop or switch seamlessly to portrait mobile stages with keyboard, mouse, and touch controls.",
-    highlights: ["3,000+ games", "190 genres", "Portrait & wide stages", "No installs"],
+      "VOLTARC (voltarc.codelove.in) is CodeLove's free online browser arcade featuring 10,000+ dedicated game pages and 36,000+ instant HTML5 and 3D WebGL games across 180+ genres. Play widescreen action, racing, and puzzle games on desktop or switch seamlessly to portrait mobile stages with keyboard, mouse, and touch controls.",
+    highlights: ["10,000+ pages", "36,000+ library", "180+ genres", "No login"],
     steps: [
-      { icon: "search", title: "Browse or filter", text: "Explore 190 genres, trending picks, or search instantly across 3,000+ desktop and mobile-ready titles." },
+      { icon: "search", title: "Browse or filter", text: "Explore 180+ genres, trending picks, or search instantly across 10,000+ dedicated pages and 36,000+ arcade titles." },
       { icon: "play", title: "Launch the stage", text: "Press Play Now to start the game directly in the browser with audio unlocked on your tap." },
       { icon: "smartphone", title: "Adapt screen mode", text: "Play full-bleed widescreen on PC or centered portrait theater view on touch devices." },
       { icon: "star", title: "Save favorites", text: "Bookmark favorite titles and jump back into recently played games stored locally in your browser." },
