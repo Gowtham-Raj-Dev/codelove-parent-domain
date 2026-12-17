@@ -9,7 +9,8 @@ const SIZES: Record<Variant, { width: number; height: number }> = {
   icon: { width: 119, height: 128 },
 };
 
-/** CodeLove logo. Swaps between the light and dark artwork with the site theme. */
+/** CodeLove logo. Swaps between the light and dark artwork with the site theme.
+ *  loading="lazy": the copy hidden by the theme (display:none) is then never downloaded; the shown one loads at once. */
 export default function Logo({
   variant = "header",
   className = "",
@@ -26,6 +27,8 @@ export default function Logo({
         alt={alt}
         width={width}
         height={height}
+        loading="lazy"
+        decoding="async"
         className={`w-auto dark:hidden ${className}`}
       />
       <img
@@ -33,6 +36,8 @@ export default function Logo({
         alt={alt}
         width={width}
         height={height}
+        loading="lazy"
+        decoding="async"
         className={`hidden w-auto dark:block ${className}`}
       />
     </>

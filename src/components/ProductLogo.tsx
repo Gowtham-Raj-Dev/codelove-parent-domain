@@ -6,8 +6,7 @@ export default function ProductLogo({ product, size = 40, className = "" }: { pr
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={product.logo}
-      alt=""
-      aria-hidden="true"
+      alt={`${product.name} logo`}
       width={size}
       height={size}
       loading="lazy"

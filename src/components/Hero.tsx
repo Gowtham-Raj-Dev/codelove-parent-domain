@@ -69,7 +69,7 @@ export default function Hero() {
 
         <Reveal delay={80}>
           <h1 className="mt-7 font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7.5xl">
-            Free Online Tools for Video, Audio &amp; Images
+            Free Online Tools for Video, Audio &amp; Images{" "}
             <br />
             <span className="text-gradient">Shorts, GIFs, 3D &amp; More</span>
           </h1>

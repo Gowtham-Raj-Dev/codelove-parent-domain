@@ -27,7 +27,7 @@ const geistMono = Geist_Mono({
 
 const SITE = "https://codelove.in";
 const DESCRIPTION =
-  "Free online tools for video, audio and images: cut Shorts, remove background noise, convert video to GIF, AI video maker, small website builder, link in bio, free 3D models and browser games.";
+  "Free online tools for video, audio and images: cut Shorts, remove noise, video to GIF, AI video maker, website builder, link in bio, 3D models and games.";
 
 const NETWORK_URLS = [
   "https://gowtham.codelove.in",
