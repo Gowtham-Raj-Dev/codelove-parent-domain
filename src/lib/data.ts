@@ -1252,27 +1252,60 @@ export const legalPages: LegalPage[] = [
     slug: "terms",
     title: "Terms of Service",
     description: "The terms for using CodeLove's free online tools and websites: fair and lawful use, your rights to the files you process, availability, changes and liability.",
-    updated: "July 2026",
+    updated: "December 2026",
     intro:
-      "By using CodeLove, you agree to these terms. They are intentionally short and reasonable — use the tools fairly and they stay free and fast for everyone.",
+      "These terms apply to codelove.in and every CodeLove site on a codelove.in subdomain. CodeLove is run by Gowtham, an independent developer in India. By using any of these sites you agree to the terms below. They are written to be short and fair: use the tools honestly and they stay free for everyone.",
     sections: [
       {
         heading: "Using our tools",
         paragraphs: [
-          "CodeLove tools are provided for lawful personal and commercial use. You are responsible for the content you process and for having the rights to it. Do not use our tools to break the law or infringe on others.",
-          "We may apply fair-use limits to protect the service and keep it available for everyone.",
+          "CodeLove tools are provided for lawful personal and commercial use. You are responsible for the content you process and for having the rights to it. Do not use our tools to break the law, to infringe copyright or other people's rights, or to create content that harasses, deceives or harms others.",
+          "Do not try to break, overload or misuse the sites: no automated scraping that slows them down, no attempts to get around limits or security, and no uploading of malware. We may apply fair-use limits to keep the tools available for everyone.",
+        ],
+      },
+      {
+        heading: "Your files and your content",
+        paragraphs: [
+          "You keep all rights to the files you open in our tools and to what you make with them. Many tools work entirely in your browser, so the file never reaches us. Each product page explains how its tool handles files.",
+          "Some tools publish something for you, such as a Link in Bio page or a Minisites website. You keep ownership of what you publish there, and you give CodeLove permission to store it and show it to visitors for as long as it is published. You can edit or delete it from your account at any time.",
+          "We may remove published pages or Community board messages that break the law or these terms, such as spam, scams, hate, sexual content involving minors, or content that infringes someone else's rights. To report something, email gowtham@codelove.in with the link.",
+        ],
+      },
+      {
+        heading: "Accounts",
+        paragraphs: [
+          "Some CodeLove sites let you sign in with Google or an email address. Keep your sign-in secure; you are responsible for what is done with your account. You can stop using an account at any time and ask for it and its data to be deleted.",
+        ],
+      },
+      {
+        heading: "Third-party services",
+        paragraphs: [
+          "A few features connect to other services when you ask them to, for example Google Gemini with your own API key, or YouTube when you upload a video through UTubeFlow. Your use of those services is also governed by their own terms and privacy policies, and their limits and availability are outside our control.",
+        ],
+      },
+      {
+        heading: "Advertising",
+        paragraphs: [
+          "CodeLove is free to use and is supported by advertising on some sites. Ads are provided by third parties such as Google AdSense. Clicking an ad takes you to the advertiser's site, which has its own terms. Please do not click ads that do not interest you just to support us: that breaks the ad networks' rules.",
         ],
       },
       {
         heading: "Availability & changes",
         paragraphs: [
-          "CodeLove is a young and evolving product. Tools may change, move or be temporarily unavailable, and we may update these terms as the platform grows. Continued use means you accept the current version.",
+          "CodeLove is a young and evolving project. Tools may change, move or be temporarily unavailable, and a tool may be retired. We may update these terms as the platform grows; the date at the top of this page changes when we do. Continued use means you accept the current version.",
         ],
       },
       {
         heading: "Liability",
         paragraphs: [
-          "Our tools are provided “as is” without warranties. To the extent permitted by law, CodeLove is not liable for any loss arising from use of the tools. Always keep your own backups of important files.",
+          "Our tools are provided “as is” without warranties of any kind. To the extent permitted by law, CodeLove is not liable for any loss of data, income or other damage arising from use of the tools or the sites. Always keep your own backups of important files.",
+          "These terms are governed by the laws of India.",
+        ],
+      },
+      {
+        heading: "Contact",
+        paragraphs: [
+          "Questions about these terms can be sent to gowtham@codelove.in.",
         ],
       },
     ],
@@ -1281,14 +1314,21 @@ export const legalPages: LegalPage[] = [
     slug: "cookies",
     title: "Cookie Policy",
     description: "How and why CodeLove uses cookies and local storage: theme preferences, Google Analytics, advertising cookies, and how you can control or delete them.",
-    updated: "October 2026",
+    updated: "December 2026",
     intro:
-      "This page explains the small amount of browser storage CodeLove relies on and what each part is for.",
+      "This page explains the browser storage and cookies CodeLove sites use, what each kind is for, and how you can control it. Cookies are small text files a site saves in your browser; local storage is a similar store that stays on your device and is not sent with every request.",
     sections: [
       {
         heading: "Essential storage",
         paragraphs: [
-          "We use local storage for essentials like remembering your theme preference. These are required for the site to work the way you expect and cannot be turned off from within the app.",
+          "We use local storage for essentials like remembering your light or dark theme, your tool settings and work you have not saved yet. Sites with sign-in also keep your sign-in session in the browser. These are needed for the sites to work the way you expect and stay on your device.",
+          "If you add your own Gemini API key to an AI feature, the key is saved only in your browser's local storage so you do not have to paste it again. We never receive it.",
+        ],
+      },
+      {
+        heading: "Visit counter",
+        paragraphs: [
+          "Our own small visit counter keeps a random visitor ID in local storage so that it can tell a new visit from a returning one. It is used only to count visits, pages and clicks for the site owner, and is never used for advertising.",
         ],
       },
       {
@@ -1301,6 +1341,7 @@ export const legalPages: LegalPage[] = [
         heading: "Advertising cookies",
         paragraphs: [
           "We use, or may use, Google AdSense to show ads. Google and other third-party vendors use cookies to serve ads based on your prior visits to this website or other websites. You can opt out of personalised advertising at any time using the links below.",
+          "Visitors in the European Economic Area, the UK and Switzerland see a consent message before personalised ads are shown. You can accept, refuse, or choose per purpose, and change your choice later from the privacy and cookie settings link on the page.",
         ],
         links: [
           { label: "Google Ads Settings", href: "https://adssettings.google.com" },
@@ -1311,7 +1352,8 @@ export const legalPages: LegalPage[] = [
       {
         heading: "Managing cookies",
         paragraphs: [
-          "You can delete or block cookies and local storage in your browser settings at any time. Doing so may reset preferences such as your chosen theme.",
+          "You can delete or block cookies and local storage in your browser settings at any time, or browse in a private window so nothing is kept after you close it. Doing so may reset preferences such as your chosen theme, sign you out, and remove tool settings saved on your device.",
+          "Blocking advertising cookies does not stop ads from appearing; it only makes them less personalised.",
         ],
       },
     ],
@@ -1320,26 +1362,40 @@ export const legalPages: LegalPage[] = [
     slug: "disclaimer",
     title: "Disclaimer",
     description: "Important notes about relying on CodeLove tools and content: tools provided as is, guides that are not professional advice, and links to third-party sites.",
-    updated: "July 2026",
+    updated: "December 2026",
     intro:
-      "CodeLove aims to be accurate and helpful, but our tools and articles are provided for general use and information only.",
+      "CodeLove aims to be accurate and helpful, but our tools and articles are provided for general use and information only. Please read this before relying on them for anything important.",
     sections: [
       {
         heading: "Tools",
         paragraphs: [
-          "Our utilities are provided in good faith and “as is.” Results can vary depending on your input and browser. Please verify important output yourself, especially for anything critical.",
+          "Our utilities are provided in good faith and “as is.” Results can vary depending on your input file, your device and your browser. Please check important output yourself, especially for anything critical, and keep the original files.",
+          "AI features, such as speech-to-text, translation, script writing and video generation, can make mistakes. They may mishear words, mistranslate, or produce text that sounds confident but is wrong. Always review AI output before you publish or share it.",
         ],
       },
       {
         heading: "Content",
         paragraphs: [
-          "Articles and guides reflect our understanding at the time of writing and may become outdated. Nothing here is professional, legal or financial advice.",
+          "Articles and guides reflect our understanding at the time of writing and may become outdated as platforms like YouTube, Google or browsers change their rules and features. Each article shows when it was last updated.",
+          "Nothing on CodeLove is professional, legal, medical or financial advice. For decisions in those areas, talk to a qualified professional.",
+        ],
+      },
+      {
+        heading: "Copyright and fair use",
+        paragraphs: [
+          "Tools that edit, convert or download media are meant for files you own or have permission to use. Having a tool that can process a file does not give you the right to reuse someone else's work. You are responsible for respecting copyright and the terms of the platforms you post to.",
+        ],
+      },
+      {
+        heading: "Our own products",
+        paragraphs: [
+          "CodeLove's guides sometimes mention CodeLove tools, because we build them for the same problems the guides explain. We do not receive payment from other companies for mentioning their products, and we say so clearly if that ever changes.",
         ],
       },
       {
         heading: "External links",
         paragraphs: [
-          "We sometimes link to third-party sites and services. We are not responsible for their content, policies or availability.",
+          "We sometimes link to third-party sites and services. We are not responsible for their content, policies or availability, and a link is not an endorsement.",
         ],
       },
     ],
@@ -1348,20 +1404,34 @@ export const legalPages: LegalPage[] = [
     slug: "editorial-policy",
     title: "Editorial Policy",
     description: "How we research, write, fact-check and update the guides, tutorials and blog posts on CodeLove, and how to report a mistake.",
-    updated: "July 2026",
+    updated: "December 2026",
     intro:
-      "We want everything you read on CodeLove to be clear, current and genuinely useful. Here is how we approach it.",
+      "We want everything you read on CodeLove to be clear, current and genuinely useful. Here is how guides and blog posts are planned, written, checked and kept up to date.",
     sections: [
+      {
+        heading: "What we write about",
+        paragraphs: [
+          "CodeLove's guides cover the everyday problems behind our tools: making and editing short videos, images and GIFs, audio and subtitles, 3D assets, browser games and simple websites. A topic is chosen because people actually run into it, often from questions on the Community board, search queries or our own work making videos and sites.",
+          "Blog posts are different: they announce and explain changes to CodeLove itself, such as a new tool or a big update.",
+        ],
+      },
       {
         heading: "How we write",
         paragraphs: [
-          "Our guides are written and reviewed by people who actually use these tools and techniques. We favour plain language, practical steps and honest trade-offs over hype.",
+          "Guides are written by Gowtham, the developer who builds CodeLove, from hands-on use of these tools and techniques. We favour plain language, practical steps, real numbers and honest trade-offs over hype, and we say when a free option is not the best choice.",
+          "AI writing tools are sometimes used to help draft or tidy the text. They never decide the facts: settings, sizes and limits of CodeLove tools are taken from the tools' own code, and general claims are checked against official documentation or tested before an article goes live.",
         ],
       },
       {
         heading: "Accuracy & updates",
         paragraphs: [
-          "Technology moves quickly, so we revisit and update articles as things change. Each article shows when it was published and last updated.",
+          "Technology moves quickly, so we revisit and update articles when platforms or tools change. Each article shows when it was published and when it was last updated, and an update changes that date only when the content really changed.",
+        ],
+      },
+      {
+        heading: "Independence",
+        paragraphs: [
+          "We do not accept payment for reviews or mentions. When a guide mentions a CodeLove tool, it is because we built it for that job; we still explain how to do the task in general, so the guide is useful even if you never use our tool.",
         ],
       },
       {

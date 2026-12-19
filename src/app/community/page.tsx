@@ -9,6 +9,8 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Share feedback, tool suggestions, bug reports, and questions with the CodeLove community and get direct replies.",
   path: "/community",
+  // The board loads in the browser, so crawlers see an almost empty page: keep it out of search (and the sitemap).
+  index: false,
 });
 
 export default function CommunityPage() {

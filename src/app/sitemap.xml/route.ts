@@ -15,7 +15,6 @@ const PRODUCTS_UPDATED = "2026-12-11";
 const STATIC_UPDATED: Record<string, string> = {
   "/tools": "2026-12-06",
   "/about": "2026-12-06",
-  "/community": "2026-12-06",
   "/contact": "2026-12-06",
   "/resources": "2026-12-06",
 };
@@ -39,7 +38,6 @@ export function GET() {
     ["/tools", STATIC_UPDATED["/tools"]],
     ["/about", STATIC_UPDATED["/about"]],
     ["/blog", blogDay],
-    ["/community", STATIC_UPDATED["/community"]],
     ["/contact", STATIC_UPDATED["/contact"]],
     ["/learn", guidesDay],
     ["/products", PRODUCTS_UPDATED],
